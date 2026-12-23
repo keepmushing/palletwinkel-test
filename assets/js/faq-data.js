@@ -169,7 +169,7 @@ window.FAQ_DATA = {
       antwoord: 'Ja. We vertrekken van uw product, uw transport en uw manier van werken — een bestaande verpakking die niet voldoet, is ook een prima vertrekpunt. Samen bekijken we bescherming, handling en materiaalgebruik.' },
     { id: 'faq-ispm15', topic: 6, populair: false,
       vraag: 'Wat betekent ISPM-15 voor mijn zending?',
-      antwoord: 'ISPM-15 beperkt de verspreiding van schadelijke organismen via houten verpakking in internationale handel. Of uw zending eraan moet voldoen, hangt af van het bestemmingsland en het materiaal. Geef het land door vóór u bestelt — wij hebben een eigen registratie (<span class="spec">BE-1689</span>) en merken zelf.' },
+      antwoord: 'ISPM-15 beperkt de verspreiding van schadelijke organismen via houten verpakking in internationale handel. Of uw zending eraan moet voldoen, hangt af van het bestemmingsland en het materiaal. Geef het land door vóór u bestelt — wij hebben een eigen registratie (<span class="spec">BE-105427</span>) en merken zelf.' },
     { id: 'faq-wat-betekent-het-merkteken-op-het-hout', topic: 6, populair: false,
       vraag: 'Wat betekent het merkteken op het hout?',
       antwoord: 'Het merkteken vermeldt het land, de geregistreerde producent of behandelaar en de behandelingscode. Het zegt iets over de houtbehandeling — niet over draagkracht of waterdichtheid. Wij merken onder onze eigen registratie.' },

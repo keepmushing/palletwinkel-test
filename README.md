@@ -268,9 +268,8 @@ netwerkweergave van de browser: alles komt van het eigen domein.
       niets gebeurde. Kies een bestemming (een formulierdienst, een mailscript
       of een eigen endpoint), zet die in `action`, en verwijder blok 8 uit
       `assets/js/site.js`.
-- [ ] **Registratienummer ISPM-15 verifiëren.** `BE-1689` staat 19 keer als bevestigd feit,
-      verspreid over 12 bestanden. Klopt dat nummer? Een fout certificaatnummer op een exportkist is
-      geen tekstfoutje.
+- [x] **Registratienummer ISPM-15.** Bert gaf op 23 december 2026 `BE-105427` op; het eerdere
+      nummer is overal op de site vervangen. Niet nagekeken in de lijst van het FAVV.
 - [ ] **Geel gemarkeerde tekst wegwerken.** 64 stuks in 18 bestanden. Zoek ze met:
       `findstr /s /c:"class=\"ph\"" *.html`
 - [ ] **Foto's.** Alle beeldvlakken zijn nu blauwe placeholders met een
