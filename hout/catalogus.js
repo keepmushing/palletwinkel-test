@@ -88,7 +88,7 @@
  trip.set(cents?cents*q:null);
  return {type:'HOUT',naam:name,maat:a+' × '+b+' × '+l+' mm',aantal:q,specs:[[t[5],stamp.selectedOptions[0].text],[copy[1],parts.map(([x,y])=>y+' × '+x+' mm').join(' + ')||'—'],[t[4],l*q/1000+' m · '+Number((l*q*a*b/1e9).toFixed(6))+' m³']],opmerkingen:trip.choice()};
  }
- form.oninput=update;form.onsubmit=e=>{e.preventDefault();const r=update();if(r){Offerte.voegToe(r);status.textContent=t[12]+' · '+r.aantal+' × '+r.maat}};
+ form.oninput=update;form.onsubmit=e=>{e.preventDefault();const r=update();if(r&&Offerte.voegToe(r)){status.textContent=t[12]+' · '+r.aantal+' × '+r.maat}};
  review.onclick=()=>{const r=update();if(r)status.textContent=[copy[11],r.maat,r.specs[1][1],out.textContent,trip.summary()].join(' · ')};
  update();
  });

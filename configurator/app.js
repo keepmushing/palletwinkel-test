@@ -519,7 +519,8 @@ const shop={
     knopToevoegen.addEventListener('click', () => {
       if (!current) return;
       const { c, g } = current;
-      const aantal = Math.max(1, +($('#bestelAantal') || {}).value || 1);
+      if (!qty.reportValidity()) return;
+      const aantal = qty.valueAsNumber;
       const maat = g.box
         ? `${g.outer.L} × ${g.outer.W} × ${Math.round(g.outer.H)} mm`
         : `${g.outer.L} × ${g.outer.W} mm`;
@@ -534,7 +535,7 @@ const shop={
         const name=input.closest('label').textContent.trim();
         if(!specs.some(pair=>pair.join(' ').includes(name)))specs.push(['+',name]);
       }
-      Offerte.voegToe({
+      if (!Offerte.voegToe({
         type: c.type,
         naam: c.product.name,
         maat: maat,
@@ -543,7 +544,7 @@ const shop={
         bijlagen: Array.from((($('#bestelBijlage') || {}).files) || []).map(f => f.name),
         specs: specs,
         beeld: Offerte.miniatuur(canvas, 220)
-      });
+      })) return;
 
       const melding = $('#toegevoegdMelding');
       if (melding) {

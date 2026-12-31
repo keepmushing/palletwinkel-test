@@ -107,12 +107,20 @@
       lab.textContent = 'Aantal';
       lab.htmlFor = 'aantal-' + r.id;
       var inp = document.createElement('input');
-      inp.type = 'number'; inp.min = '1'; inp.step = '1';
+      inp.type = 'number'; inp.min = '1'; inp.step = '1'; inp.max = (r.type === 'GLAS' || r.type === 'HOUT') ? '9999' : '100000'; inp.required = true;
       inp.id = 'aantal-' + r.id;
       inp.value = r.aantal;
       inp.addEventListener('change', function () {
-        Offerte.wijzigAantal(r.id, inp.value);
-        toonRegels();
+        if (!inp.reportValidity() || !Offerte.wijzigAantal(r.id, inp.value)) {
+          inp.value = r.aantal;
+          return;
+        }
+        r.aantal = +inp.value;
+        if (r.type === 'HOUT') {
+          var updated = Offerte.regels().find(function (item) { return item.id === r.id; });
+          var total = body.querySelectorAll('dd')[2];
+          if (total && updated && updated.specs[2]) total.textContent = updated.specs[2][1];
+        }
       });
       wrap.append(lab, inp);
 

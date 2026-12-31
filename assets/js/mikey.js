@@ -480,7 +480,7 @@ function chat(data,lang,labels,names,initial,shop,basket) {
   const card=make('section',log),a=labels[lang],labelsByType=names(lang,labels,data);
   if(['GLAS','A2','A3'].includes(h.type)){
     const idx=['GLAS','A2','A3'].indexOf(h.type);
-    const img=make('img',card);img.style='width:100%;height:160px;object-fit:contain';img.src='/assets/img/'+['bok-'+h.size[0]+'.png','bok-2700.png','rek03.webp'][idx];
+    const img=make('img',card);img.style='width:100%;height:160px;object-fit:contain';img.src='/assets/img/'+[String(h.size[0])==='2120'?'raambok-2120.webp':'bok-'+h.size[0]+'.png','raambok-2700.webp','rek03.webp'][idx];
     make('strong',card,labelsByType[h.type]+' · '+h.size.join(' × ')+' mm');
     const price=rackEstimate(h.size,Number(h.count||1),lang);
     if(price)make('p',card,price.text).style='font-weight:700;background:#e6f4f1;color:#123630;padding:10px';
@@ -651,7 +651,9 @@ style.textContent=`
 #vraag-mikey{position:fixed;inset:auto max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;z-index:500;display:flex;flex-direction:column;align-items:center;gap:3px;max-width:145px;background:transparent;border:0;box-shadow:none;padding:0;cursor:pointer;color:white;font:bold 16px/1.15 Arial,sans-serif;text-align:center;text-shadow:0 1px 3px #001422,0 0 5px #001422;-webkit-text-stroke:3px #082a45;paint-order:stroke fill}
 #vraag-mikey img{width:94px;height:94px;margin:0 auto -12px;clip-path:polygon(39.17% 20.56%,40.00% 16.94%,42.50% 14.72%,46.94% 12.22%,49.72% 11.39%,51.94% 11.67%,56.67% 14.17%,59.44% 16.94%,61.11% 19.44%,61.11% 21.11%,57.50% 21.94%,59.72% 26.67%,60.28% 30.83%,58.61% 33.89%,58.06% 36.39%,60.00% 36.67%,61.94% 33.89%,64.44% 30.28%,64.17% 28.33%,64.44% 25.28%,66.39% 23.61%,68.06% 23.33%,68.61% 21.67%,67.78% 20.28%,69.17% 18.61%,71.67% 18.06%,75.00% 19.44%,77.50% 21.67%,79.17% 25.28%,78.89% 27.50%,77.22% 29.72%,75.28% 31.11%,74.72% 33.61%,75.28% 36.67%,73.89% 41.11%,71.67% 45.83%,68.61% 48.33%,65.83% 48.61%,64.44% 47.78%,63.89% 53.61%,62.50% 56.11%,62.50% 61.11%,63.33% 66.39%,65.83% 71.67%,65.28% 73.61%,68.33% 75.83%,70.00% 78.61%,69.72% 79.72%,68.06% 80.56%,61.67% 81.39%,57.50% 80.56%,51.67% 80.00%,50.56% 78.33%,49.72% 73.89%,47.50% 73.89%,47.50% 79.17%,42.50% 80.28%,40.56% 81.39%,32.78% 81.39%,29.44% 80.56%,28.89% 79.17%,30.56% 76.39%,34.44% 73.61%,36.94% 64.44%,36.94% 59.44%,36.11% 52.22%,36.11% 47.50%,34.17% 48.61%,31.39% 48.33%,29.17% 47.22%,27.50% 44.72%,26.11% 40.00%,25.56% 35.56%,25.83% 32.78%,25.00% 30.83%,23.06% 29.72%,21.39% 27.50%,20.56% 24.72%,21.67% 22.78%,25.00% 21.11%,28.61% 20.56%,31.11% 21.67%,31.94% 23.89%,33.89% 24.44%,35.00% 26.39%,35.83% 30.00%,37.78% 31.67%,39.44% 33.89%,40.83% 32.78%,40.00% 29.44%,40.00% 26.67%,41.11% 24.44%,43.06% 22.50%,40.56% 21.94%)}
 #vraag-mikey:hover img{transform:translateY(-3px)}#mikey-chat{position:fixed;margin:auto 10px 10px auto;width:min(440px,calc(100vw - 20px));height:min(740px,94dvh);max-width:100%;max-height:100%;border:0;border-radius:16px;padding:0;overflow:hidden}#mikey-chat::backdrop{background:#082a4577}
-@media(max-width:600px){#vraag-mikey{font-size:13px;max-width:106px}#vraag-mikey img{width:78px;height:78px}}
+@media(max-width:600px){#vraag-mikey{width:52px;height:52px;max-width:52px;border-radius:50%;background:#102b46;box-shadow:0 2px 9px #0003;justify-content:center;padding:0}
+#vraag-mikey img{width:56px;height:56px;margin:0;flex-shrink:0}
+#vraag-mikey span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media print{#vraag-mikey,#mikey-chat{display:none!important}}`;
 document.head.append(style);document.body.append(b,d);
 let f;

@@ -37,8 +37,7 @@
       localStorage.setItem(sleutel, JSON.stringify(waarde));
       return true;
     } catch (e) {
-      /* Vol of geweigerd (privévenster). De offerte werkt dan nog binnen deze
-         pagina, maar overleeft het verversen niet. */
+      /* Vol of geweigerd. Meld dit voordat de klant een bevestiging ziet. */
       return false;
     }
   }
@@ -47,12 +46,33 @@
 
   function regels() {
     var r = lees(SLEUTEL_OFFERTE, []);
-    return Array.isArray(r) ? r : [];
+    if (!Array.isArray(r)) return [];
+    // Geef ook botsende sleutels uit oudere mandjes een stabiel uniek nummer.
+    var ids = new Set();
+    r.forEach(function (regel, i) {
+      if (!regel.id || ids.has(regel.id)) regel.id = uniekId(ids, i);
+      ids.add(regel.id);
+    });
+    return r;
+  }
+
+  function uniekId(ids, n) {
+    while (ids.has('r' + n)) n++;
+    return 'r' + n;
+  }
+
+  function geldigAantal(n) {
+    return Number.isSafeInteger(+n) && +n >= 1 && +n <= 100000;
   }
 
   function bewaar(lijst) {
-    schrijf(SLEUTEL_OFFERTE, lijst.slice(0, MAX_REGELS));
+    if (lijst.length > MAX_REGELS || !schrijf(SLEUTEL_OFFERTE, lijst)) {
+      var message = 'Offerte niet opgeslagen. Controleer uw browseropslag of verwijder een regel (maximaal 40 regels).';
+      window.alert(window.palletText ? window.palletText(message) : message);
+      return false;
+    }
     meld();
+    return true;
   }
 
   function aantalRegels() {
@@ -61,8 +81,9 @@
 
   function voegToe(regel) {
     var lijst = regels();
+    if (!geldigAantal(regel.aantal)) return false;
     lijst.push({
-      id: 'r' + lijst.length + '-' + regel.type + '-' + (regel.maat || '').replace(/\s/g, ''),
+      id: uniekId(new Set(lijst.map(function (r) { return r.id; })), lijst.length),
       type: regel.type,
       naam: regel.naam,
       maat: regel.maat,
@@ -72,16 +93,26 @@
       specs: regel.specs || [],
       beeld: regel.beeld || ''
     });
-    bewaar(lijst);
-    return lijst.length;
+    return bewaar(lijst) ? lijst.length : false;
   }
 
   function wijzigAantal(id, aantal) {
+    if (!geldigAantal(aantal)) return false;
     var lijst = regels();
     for (var i = 0; i < lijst.length; i++) {
-      if (lijst[i].id === id) { lijst[i].aantal = Math.max(1, +aantal || 1); break; }
+      if (lijst[i].id !== id) continue;
+      var r = lijst[i];
+      if ((r.type === 'GLAS' || r.type === 'HOUT') && +aantal > 9999) return false;
+      r.aantal = +aantal;
+      // Bewaar zaagmaten per stuk, maar herbereken de totale lengte en het volume.
+      var m = r.type === 'HOUT' && /^(\d+) × (\d+) × (\d+) mm$/.exec(r.maat);
+      if (m && r.specs && r.specs[2] && / m³$/.test(r.specs[2][1])) {
+        var mm = +m[3] * r.aantal;
+        r.specs[2][1] = mm / 1000 + ' m · ' + Number((mm * m[1] * m[2] / 1e9).toFixed(6)) + ' m³';
+      }
+      break;
     }
-    bewaar(lijst);
+    return bewaar(lijst);
   }
 
   function verwijder(id) {

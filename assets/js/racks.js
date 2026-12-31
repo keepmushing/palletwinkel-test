@@ -12,13 +12,14 @@
  const code=new URLSearchParams(location.search).get('product');
  const root=document.querySelector('.kiezer-families');
  if(code!=='glas'||!root)return;
- const lang=document.documentElement.lang.split('-')[0],l=(t[lang]||t.nl).split('|');
+ const requested=new URLSearchParams(location.search).get('lang');
+ const lang=Object.hasOwn(t,requested)?requested:'nl',l=t[lang].split('|');
  const box=document.createElement('section');box.className='wrap racklist';
  box.innerHTML='<a href="/configurator/?lang='+lang+'">← Configurator</a><h1>'+l[0]+'</h1><div class="kiezer-grid"></div><p><a href="/offerte/?lang='+lang+'">'+l[8]+' →</a></p>';
  root.closest('section').hidden=true;root.closest('section').before(box);
  ['2120 × 800 × 2200','2700 × 500 × 1300','2400 × 600 × 1341'].forEach((size,i)=>{
  const b=document.createElement('button');b.className='kiezer-kaart';
- const img=['bok-2120.png','bok-2700.png','rek03.webp'][i];
+ const img=['raambok-2120.webp','raambok-2700.webp','rek03.webp'][i];
  b.innerHTML='<span class="kiezer-beeld"><img src="/assets/img/'+img+'" alt=""></span><span class="kiezer-naam">0'+(i+1)+' · '+l[i+1]+'</span><span class="kiezer-uitleg">'+size+' mm'+(i===2?'<br>'+l[4]:'')+'</span>';
  const label=document.createElement('strong');
  label.style='display:block;padding:0 12px 12px';
@@ -29,7 +30,7 @@
  box.querySelector('div').append(b);
  b.onclick=()=>{
  const first=box.querySelector('.kiezer-kaart');
- if(i!==0){first.querySelector('img').src='/assets/img/bok-2120.png';first.querySelector('.kiezer-uitleg').textContent='2120 × 800 × 2200 mm';first.querySelector('strong').textContent=rackEstimate([2120,800,2200],1,lang).text}
+ if(i!==0){first.querySelector('img').src='/assets/img/raambok-2120.webp';first.querySelector('.kiezer-uitleg').textContent='2120 × 800 × 2200 mm';first.querySelector('strong').textContent=rackEstimate([2120,800,2200],1,lang).text}
  box.querySelector('form')?.remove();box.querySelectorAll('button').forEach(el=>el.ariaPressed=String(el===b));
  const f=document.createElement('form');box.append(f);f.className='rackform';
  f.innerHTML='<h2>'+l[i+1]+'</h2><select aria-label="mm">'+(i?[size]:[size,'1000 × 800 × 2200','2500 × 800 × 2200']).map(x=>'<option>'+x+' mm</option>').join('')+'</select><label>'+l[5]+' <input type="number" min="1" max="9999" required value="1"></label><p>'+l[7]+'</p><button>'+l[6]+'</button> <a href="/offerte-aanvraag/?lang='+lang+'">'+l[9]+' →</a><p role="status"></p>';
@@ -39,7 +40,7 @@
    if(['1000','2500'].includes(initial))sel.selectedIndex=initial==='1000'?1:2;
    sel.onchange=()=>{
      const mm=sel.value.split(' ')[0];
-     b.querySelector('img').src='/assets/img/bok-'+mm+'.png';
+     b.querySelector('img').src=String(mm)==='2120'?'/assets/img/raambok-2120.webp':'/assets/img/bok-'+mm+'.png';
      b.querySelector('.kiezer-uitleg').textContent=sel.value;
      f.lastChild.textContent='';
    };
@@ -56,7 +57,7 @@
   rate();
  }
  sel.addEventListener('change',updatePrice);qty.addEventListener('input',updatePrice);updatePrice();
- f.onsubmit=e=>{e.preventDefault();const maat=f.querySelector('select').value;Offerte.voegToe({type:'GLAS',naam:({nl:'Glasbok',en:'Glass rack',fr:'Chevalet',es:'Caballete',zh:'玻璃架',ar:'حامل الزجاج',de:'Glasgestell',nb:'Glassbukk',fi:'Lasipukki'}[lang]||'Glasbok')+' 0'+(i+1)+' · '+l[i+1],maat,aantal:+f.querySelector('input').value,opmerkingen:trip.choice()});f.lastChild.textContent=l[10]+' · '+maat};
+ f.onsubmit=e=>{e.preventDefault();const maat=f.querySelector('select').value;if(!Offerte.voegToe({type:'GLAS',beeld:b.querySelector('img').src,naam:({nl:'Glasbok',en:'Glass rack',fr:'Chevalet',es:'Caballete',zh:'玻璃架',ar:'حامل الزجاج',de:'Glasgestell',nb:'Glassbukk',fi:'Lasipukki'}[lang]||'Glasbok')+' 0'+(i+1)+' · '+l[i+1],maat,aantal:+f.querySelector('input').value,opmerkingen:trip.choice()}))return;f.lastChild.textContent=l[10]+' · '+maat};
  f.scrollIntoView({block:'nearest'});
  };
  });
