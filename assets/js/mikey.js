@@ -458,6 +458,7 @@ function chat(data,lang,labels,names,initial,shop,basket) {
       if(type==='OPZ'&&m&&+m[3]!==200||type==='EPAL'&&pair&&(+pair[1]!==1200||+pair[2]!==800)||type==='EPAL'&&m&&+m[3]!==144){type='CUSTOM';size=[]}
       else if(['KIS','KRS'].includes(type)&&m)size=m.slice(1).map(Number);
       else if(['PBL','PBA','OPZ'].includes(type)&&pair)size=[+pair[1],+pair[2],...(type==='OPZ'?[200]:[])];
+      else if(type==='GLAS'&&m&&[1000,2120,2500].includes(+m[1])&&+m[2]===800&&+m[3]===2200)size=m.slice(1).map(Number);
       else if(type==='GLAS'&&m){type=['GLAS','A2','A3'].find(k=>defaults[k].join()==m.slice(1).join())||'CUSTOM';size=defaults[type]?.slice()||[]}
       else if(!['KIS','KRS'].includes(type)||!pair)size=defaults[type].slice()
     }
@@ -471,16 +472,16 @@ function chat(data,lang,labels,names,initial,shop,basket) {
   const card=make('section',log),a=labels[lang],labelsByType=names(lang,labels,data);
   if(['GLAS','A2','A3'].includes(h.type)){
     const idx=['GLAS','A2','A3'].indexOf(h.type);
-    const img=make('img',card);img.style='width:100%;height:160px;object-fit:contain';img.src='/assets/img/'+['rek01.png','glasbok-op-maat-glastransport-podium.jpg','rek03.webp'][idx];
-    make('strong',card,labelsByType[h.type]+' · '+(defaults[h.type]||[2400,600,1341]).join(' × ')+' mm');
+    const img=make('img',card);img.style='width:100%;height:160px;object-fit:contain';img.src='/assets/img/'+['bok-'+h.size[0]+'.png','bok-2700.png','rek03.webp'][idx];
+    make('strong',card,labelsByType[h.type]+' · '+h.size.join(' × ')+' mm');
     make('p',card,a[8]);
-    const go=make('button',card,'Configurator →');go.className='forward';go.onclick=()=>parent.postMessage({kind:'rack',idx},'*');
+    const go=make('button',card,'Configurator →');go.className='forward';go.onclick=()=>parent.postMessage({kind:'rack',idx,length:h.size[0]},'*');
    }
    if(['GLAS','A2','A3','CUSTOM'].includes(h.type)){
    make('strong',card,a[10]);const grid=make('div',card);grid.className='rack';
    for(const k of ['GLAS','A2','A3','CUSTOM']){
-    const b=make('button',grid,labelsByType[k]+' · '+(defaults[k]?.join(' × ')||a[5]));b.ariaPressed=String(k===h.type);
-    b.onclick=()=>{h.type=k;h.size=defaults[k]?.slice()||[];render()}
+    const b=make('button',grid,labelsByType[k]+' · '+((k===h.type?h.size:defaults[k])?.join(' × ')||a[5]));b.ariaPressed=String(k===h.type);
+    b.onclick=()=>{if(k===h.type)return;h.type=k;h.size=defaults[k]?.slice()||[];render()}
    }
   }
   if(['GLAS','A2','A3'].includes(h.type))return;
@@ -687,7 +688,7 @@ if(location.pathname==='/offerte/'&&location.hash.startsWith('#mikey=')){
 addEventListener('message',e=>{
  if(!f||e.source!==f.contentWindow||e.origin!=='null')return;
  if(e.data==='mikey-close')d.close();
- else if(e.data?.kind==='rack'&&[0,1,2].includes(e.data.idx)){d.close();location.assign('/configurator/?product=glas&model='+(1+e.data.idx)+'&lang='+current())}
+ else if(e.data?.kind==='rack'&&[0,1,2].includes(e.data.idx)){d.close();location.assign('/configurator/?product=glas&model='+(1+e.data.idx)+'&lengte='+Number(e.data.length)+'&lang='+current())}
  else if(e.data?.kind==='mikey-plan'){d.close();location.assign('/offerte/?lang='+current())}
  else if(valid(e.data)){
   d.close();
