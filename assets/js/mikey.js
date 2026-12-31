@@ -630,6 +630,10 @@ function chat(data,lang,labels,names,initial,shop,basket) {
   }catch(e){canvas.hidden=true;console.warn('3D',e.message)}
  }
  $('#vraag input').disabled=$('#vraag button').disabled=false;
+ const clip=make('button',$('#vraag'),'📎');
+ clip.type='button';clip.title=clip.ariaLabel='PDF / JPG / PNG / TXT / CSV';clip.style='flex:none;padding:6px';
+ clip.onclick=()=>parent.postMessage('price-file-open','*');
+ addEventListener('message',e=>{if(e.source===parent&&typeof e.data?.attachmentPrice==='string'){history.push({q:'📎',answer:e.data.attachmentPrice});render()}});
  $('#vraag button').onclick=()=>ask($('#vraag input').value);
  $('#vraag input').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)ask(e.target.value)};
  $('#close').onclick=()=>parent.postMessage('mikey-close','*');
@@ -697,7 +701,8 @@ if(location.pathname==='/offerte/'&&location.hash.startsWith('#mikey=')){
 }
 addEventListener('message',e=>{
  if(!f||e.source!==f.contentWindow||e.origin!=='null')return;
- if(e.data==='mikey-close')d.close();
+ if(e.data==='price-file-open'){window.priceFile(null,summary=>f?.contentWindow.postMessage({attachmentPrice:summary},'*'));return}
+   if(e.data==='mikey-close')d.close();
  else if(e.data?.kind==='rack'&&[0,1,2].includes(e.data.idx)){d.close();location.assign('/configurator/?product=glas&model='+(1+e.data.idx)+'&lengte='+Number(e.data.length)+'&lang='+current())}
  else if(e.data?.kind==='mikey-plan'){d.close();location.assign('/offerte/?lang='+current())}
  else if(valid(e.data)){
