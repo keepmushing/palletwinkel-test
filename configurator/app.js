@@ -247,16 +247,46 @@
       sign(front,'PO',x,y,Z+13,w*.91,h*.80,'#17324b','#f2f6f7');
       block(front,x,y-h*.45,Z+15,w,h*.10,7)
     }
+    const rear=panels.back,backBox=new THREE.Box3().setFromObject(rear);
+    const all=new THREE.Box3().setFromObject(front).union(backBox);
+    for(const panel of [panels.left,panels.right])all.union(new THREE.Box3().setFromObject(panel));
+    const bolt=new THREE.MeshStandardMaterial({color:0x344653});
+    if(options.hookAnchors){
+      const w=Math.min(85,L*.08,H*.15),h=Math.min(190,H*.32);
+      for(const side of [-1,1])for(const dir of [-1,1]){
+        const parent=dir===1?front:rear;
+        const x=side===1?all.max.x:all.min.x,z=dir===1?all.max.z:all.min.z;
+        for(const y of [top-h*.55,bounds.min.y+h*.55]){
+          block(parent,x-side*w/2,y,z+dir*4,w+8,h,8);
+          block(parent,x+side*4,y,z-dir*w/2,8,h,w+8);
+          for(const dy of [-.29,.29]){
+            block(parent,x-side*w*.5,y+h*dy,z+dir*9,10,10,4,bolt);
+            block(parent,x+side*9,y+h*dy,z-dir*w*.5,4,10,10,bolt)
+          }
+        }
+      }
+    }
+    if(options.spraySafetySymbols){
+      const w=Math.min(155,L*.21,H*.25);
+      sign(front,'↑↑',-L*.23,top-H*.59,Z+6,w,w*.6,'#26211c','#e7c7a5');
+      sign(front,'☂',L*.23,top-H*.59,Z+6,w,w*.6,'#26211c','#e7c7a5')
+    }
     if(options.hingingCover&&lid.children.length){
       const bb=new THREE.Box3().setFromObject(lid);
-      const w=Math.min(135,L*.18);
+      const w=Math.min(135,L*.18,H*.4),y=bb.min.y,z=Math.min(bb.min.z,backBox.min.z)-6;
       for(const x of [-L*.31,L*.31]){
-        const y=bb.min.y;
-        block(front,x,top-w*.37,Z+5,w,w*.73,9);
-        block(lid,x,y+c.latType.height+4,bb.max.z-w*.35,w,w*.7,8);
-        const pin=new THREE.Mesh(new THREE.CylinderGeometry(w*.09,w*.09,w*1.15,16),steel);
-        pin.rotation.z=Math.PI/2;pin.position.set(x,y,bb.max.z+8);lid.add(pin);
-        for(const dx of [-.32,.32])block(front,x+w*dx,top-w*.46,Z+11,10,10,4,new THREE.MeshBasicMaterial({color:0x33404a}))
+        block(rear,x,y-w*.39,z,w,w*.78,7);
+        block(lid,x,y+c.latType.height+3,z+w*.38,w,6,w*.76);
+        block(lid,x,y+c.latType.height/2,z,w,c.latType.height,6);
+        const pin=new THREE.Mesh(new THREE.CylinderGeometry(w*.065,w*.065,w*1.1,16),steel);
+        pin.rotation.z=Math.PI/2;pin.position.set(x,y,z);rear.add(pin);
+        for(const dx of [-.32,.32])block(rear,x+w*dx,y-w*.53,z-5,10,10,4,bolt)
+      }
+      if(!options.kit){
+        const pivot=new THREE.Group();
+        pivot.position.set(0,y,z);group.add(pivot);pivot.add(lid);
+        lid.position.set(0,-y,-z);pivot.rotation.x=-Math.PI/6;
+        group.position.y=-(bb.max.z-z)*.2
       }
     }
   }
@@ -361,9 +391,13 @@ const shop={
   $('#toevoegen').after(buy);qty.closest('.grid2').after(price);price.id='prijsNu';
   price.style.cssText='padding:14px 16px;background:#edf5f5;border-left:4px solid #08786d;margin:10px 0;border-radius:6px;line-height:1.55';
   document.body.append(review);review.style.cssText='max-width:min(420px,92vw);border:1px solid #bfd2df;border-radius:16px;padding:24px;color:#102b46';
+  const trip=window.tripWidget(price);
+  const hinge=document.querySelector('[name=hingingCover]'),cover=document.querySelector('[name=cover]');
+  hinge.onchange=()=>{if(hinge.checked&&!cover.checked)cover.click()};
+  cover.onchange=()=>{if(!cover.checked&&hinge.checked)hinge.click()};
   let order=null;
   function refreshOrder(v){
-    if(review.open)review.close();
+    if(review.open)review.close();trip.set(null);
     const l=document.documentElement.lang,t=shop[l]||shop.nl;
     buy.textContent=t[0];buy.disabled=true;price.replaceChildren();order=null;
     const n=qty.valueAsNumber;
@@ -380,7 +414,7 @@ const shop={
       review.replaceChildren();line(review,'h2',t[1]);line(review,'b',$('#title').textContent);
       line(review,'p',[g.outer.L,g.outer.W,g.outer.H].join(' × ')+' mm · '+t[8]+' '+n);
       review.append(price.cloneNode(true));review.lastChild.removeAttribute('id');
-      line(review,'p',t[2]);const back=line(review,'button',t[5]);back.type='button';back.className='primary';back.onclick=()=>review.close();review.showModal()
+      line(review,'p',trip.summary());line(review,'p',t[2]);const back=line(review,'button',t[5]);back.type='button';back.className='primary';back.onclick=()=>review.close();review.showModal()
     }
   }
   buy.onclick=()=>{refreshOrder(current);order?.()};
@@ -495,12 +529,17 @@ const shop={
         .map(dt => [dt.textContent, dt.nextElementSibling ? dt.nextElementSibling.textContent : ''])
         .filter(p => p[1] && p[0].trim() !== 'Afmeting');
 
+      for(const input of document.querySelectorAll('input[type=checkbox]:checked')){
+        if(!['hookAnchors','poTray','spraySafetySymbols','hingingCover','kit'].includes(input.name))continue;
+        const name=input.closest('label').textContent.trim();
+        if(!specs.some(pair=>pair.join(' ').includes(name)))specs.push(['+',name]);
+      }
       Offerte.voegToe({
         type: c.type,
         naam: c.product.name,
         maat: maat,
         aantal: aantal,
-        opmerkingen: (($('#bestelOpmerking') || {}).value || '').trim(),
+        opmerkingen: [($('#bestelOpmerking') || {}).value,trip.choice()].filter(Boolean).join(' · '),
         bijlagen: Array.from((($('#bestelBijlage') || {}).files) || []).map(f => f.name),
         specs: specs,
         beeld: Offerte.miniatuur(canvas, 220)

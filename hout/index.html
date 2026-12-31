@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- ==========================================================
+     'T PALLETJE — CONFIGURATOR
+     Rekenwerk (engine.js), bediening (app.js) en de 3D-weergave
+     komen ongewijzigd uit github.com/djoeneuh/palletje-configurator.
+     De schil is die van de site: /assets/css/site.css levert
+     kleuren, kopbalk, knoppen en voettekst; configurator.css
+     alleen wat daar niet in zit.
+     ========================================================== -->
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Los hout | 't Palletje</title>
+<meta name="description" content="Kies latten en balken per lengte en laat ze op maat zagen. Directe 3D-weergave, samenvatting en een CSV-bestand voor de zagerij en de CNC.">
+
+<link rel="canonical" href="https://palletje.be/hout/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Los hout | 't Palletje">
+<meta property="og:description" content="Kies latten en balken per lengte en laat ze op maat zagen.">
+<meta property="og:url" content="https://palletje.be/hout/">
+<meta property="og:image" content="https://palletje.be/assets/img/werkplaats-wingene-houten-verpakking-panorama.jpg">
+<meta property="og:image:alt" content="Werkplaats van 't Palletje in Wingene: houten pallets en kisten op maat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Los hout | 't Palletje">
+<meta name="twitter:description" content="Kies latten en balken per lengte en laat ze op maat zagen.">
+<meta name="twitter:image" content="https://palletje.be/assets/img/werkplaats-wingene-houten-verpakking-panorama.jpg">
+
+<!-- TIJDELIJK — STAGING. Weg vóór livegang. Zie README, "Van staging naar live". -->
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" href="/assets/img/logo.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261231p">
+
+<script>try{const theme=new URLSearchParams(location.search).get('stijl');if(['oud','wada'].includes(theme))sessionStorage.setItem('stijl',theme);if(sessionStorage.getItem('stijl')==='oud')document.documentElement.classList.add('origineel')}catch{}</script>
+</head>
+<body data-pagina="hout"><a class="skip" href="#top">Naar de inhoud</a>
+<div class="topstrip"></div>
+
+<header>
+  <nav class="nav wrap" aria-label="Hoofdmenu">
+    <a class="brand" href="/"><span class="woordmerk" aria-hidden="true"></span><span class="sr-only">&rsquo;t Palletje, naar de startpagina</span></a>
+    <div class="links" id="menu">
+      <a href="/producten/">Producten</a>
+      <a href="/diensten/">Diensten</a>
+      <a href="/realisaties/">Realisaties</a>
+      <a href="/werkwijze/">Werkwijze</a>
+      <a href="/over-ons/">Over ons</a>
+      <div class="dropdown">
+        <button type="button" id="ddBtn" aria-expanded="false" aria-controls="ddMenu">Regelgeving</button>
+        <div class="dropdown-menu" id="ddMenu">
+          <a href="/#ispm15">ISPM-15 en export</a>
+          <a href="/ppwr/">PPWR-wetgeving</a>
+          <a href="/duurzaamheid/">Duurzaamheid</a>
+        </div>
+      </div>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
+      <a class="alleen-mobiel menu-tel" href="tel:+32499196802"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg> +32 499 19 68 02</a>
+    </div>
+    <div class="nav-acties">
+      <a class="nav-tel" href="tel:+32499196802" aria-label="Bel +32 499 19 68 02"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg><span aria-hidden="true">+32 499 19 68 02</span></a>
+      <button class="zoekknop" id="zoekknop" aria-expanded="false" aria-controls="zoekbalk" aria-label="Zoeken op deze site">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
+      <a class="nav-cta cfg" href="/configurator/">Start configurator
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="zoekbalk" id="zoekbalk">
+    <div class="wrap">
+      <div class="zoekveld">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="zoekveld" type="search" placeholder="Zoek een product, dienst of vraag…" autocomplete="off" aria-label="Zoekterm">
+        <button class="zoeksluit" id="zoeksluit" aria-label="Zoeken sluiten">&times;</button>
+      </div>
+      <ul class="zoekresultaten" id="zoekresultaten"></ul>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="top"><h1>Los hout</h1></main>
+<footer>
+  <div class="wrap">
+    <div class="voet">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="woordmerk" aria-hidden="true"></span><span class="sr-only">&rsquo;t Palletje, naar de startpagina</span></a>
+        <p>Houten transportoplossingen op maat<br>voor industrie, logistiek en export.</p>
+        <a class="voet-ispm" href="/#ispm15"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.4" d="M13 7h23l10 10v34H13V7Zm23 0v10h10"/><path stroke-width="3" d="M20 25h18M20 32h18M20 39h12"/><circle cx="47" cy="45" r="8" fill="#082a45" stroke-width="3"/><path stroke-width="3" d="m43 45 3 3 6-7M43 52l-2 6 6-3 5 3-1-7"/></svg><span><strong>ISPM-15</strong>Markering onder eigen registratie</span></a>
+      </div>
+      <nav class="voet-kolom" aria-label="Producten">
+        <h3>Producten</h3>
+        <a href="/producten/pallet-op-maat/">Pallets op maat</a>
+        <a href="/producten/kisten-en-kratten/">Kisten &amp; kratten</a>
+        <a href="/producten/exportkisten/">Exportkisten</a>
+        <a href="/producten/glasbokken/">Glasbokken</a>
+        <a href="/producten/opzetranden/">Palletranden / opzetranden</a>
+        <a href="/producten/hout-en-plaatmateriaal/">Hout en platen</a>
+        <a href="/producten/houten-constructies-op-maat/">Constructies op maat</a>
+      </nav>
+      <nav class="voet-kolom" aria-label="Bedrijf">
+        <h3>Bedrijf</h3>
+        <a href="/over-ons/">Over ons</a>
+        <a href="/werkwijze/">Werkwijze</a>
+        <a href="/diensten/">Diensten</a>
+        <a href="/realisaties/">Realisaties</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <nav class="voet-kolom" aria-label="Regelgeving">
+        <h3>Regelgeving</h3>
+        <a href="/#ispm15">ISPM-15 en export</a>
+        <a href="/ppwr/">PPWR-wetgeving</a>
+        <a href="/duurzaamheid/">Duurzaamheid</a>
+      </nav>
+      <div class="voet-kolom voet-contact">
+        <h3>Contact</h3>
+        <a class="voet-tel" href="tel:+32499196802">+32 499 19 68 02</a>
+        <a href="mailto:info@palletje.be">info@palletje.be</a>
+        <p class="voet-uren">Ma&ndash;vr, 8u&ndash;17u</p>
+        <p>&rsquo;t Palletje<br>Morellestraat 1, 8750 Wingene<br>Belgi&euml; &middot; bezoek op afspraak</p>
+        <p>BTW BE 0863.163.507</p>
+        <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Morellestraat+1%2C+8750+Wingene" target="_blank" rel="noopener">Google Maps</a>
+        <a class="voet-offerte" href="/offerte/">Offerte aanvragen</a>
+      </div>
+    </div>
+    <!-- Cijferband: stond als groot blok op de homepage ("ziet er AI uit"),
+         nu als subtiele regel onder de contactgegevens. .ph = nog te bevestigen. -->
+
+    <div class="legal">&copy; <span data-jaar>2026</span> &rsquo;t Palletje &middot;
+      <a href="/privacy/">Privacy</a> &middot; <a href="/cookies/">Cookies</a> &middot; <a href="/voorwaarden/">Algemene voorwaarden</a></div>
+  </div>
+</footer>
+<script src="/assets/js/offerte.js?v=20261223a"></script><script src="/assets/js/site.js?v=20261231p"></script>
+<script src="/assets/js/talen.js?v=20261231f"></script><script src="/assets/js/mikey.js?v=20261231p"></script>
+<script src="/assets/js/rit.js"></script><script src="/hout/catalogus.js"></script></body></html>

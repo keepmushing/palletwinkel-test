@@ -61,6 +61,7 @@
   $$('a.cfg').forEach(a => {
     if (CONFIGURATOR_EXTERN) { a.href = CONFIGURATOR_URL; return; }
     const p = a.dataset.product;
+    if(p==='platen'||p==='hout'){a.href='/hout/';return}
     const anker = a.dataset.anker ? '#' + a.dataset.anker : '';
     a.href = (p ? `${CONFIGURATOR_URL}?${PRODUCT_PARAM}=${encodeURIComponent(p)}` : CONFIGURATOR_URL) + anker;
   });
@@ -647,10 +648,22 @@
       if (!lbFotos.length) return;
       lbI = (n + lbFotos.length) % lbFotos.length;
       const f = lbFotos[lbI];
+      const more=$('#lbMeer',lb);
+      let link=$('#lbConfigure',lb);
+      if(!link){
+        link=document.createElement('a');link.id='lbConfigure';link.textContent='Configureer';
+        more.before(link);
+      }
+      const family=Object.keys(ALBUMS).find(k=>ALBUMS[k].fotos.some(pic=>pic.src===f.src));
+      const key=/krat-open/.test(f.src)?'krat':({glas:'glas',randen:'opz',pallets:'pallet',platen:'hout',kisten:'kist',kratten:'krat',exportkisten:'kist'})[family];
+      const target=new URL(key==='hout'?'/hout/':'/configurator/',location.href);
+      if(key&&key!=='hout')target.searchParams.set('product',key);
+      target.searchParams.set('lang',document.documentElement.lang.split('-')[0]);
+      link.href=target.href;link.hidden=more.hidden&&!f.render;
       const stage = $('#lbStage', lb);
       stage.innerHTML = '';
       const img = new Image();
-      if(n===0) img.src=metStempel(f.src); else img.dataset.src=metStempel(f.src); img.alt = f.bijschrift;
+      img.src=metStempel(f.src); img.alt = f.bijschrift;
       img.onerror = () => {
         img.remove();
         const leegvak = document.createElement('div');

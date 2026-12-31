@@ -403,7 +403,7 @@ const data={
  };
  function names(l,labels,data){let a=labels[l];return {KIS:data[l][27],KRS:a[4],PBL:a[0],PBA:a[1],EPAL:'EPAL 1',OPZ:a[3],GLAS:a[2]+' 01',A2:a[2]+' 02',A3:a[2]+' 03',CUSTOM:a[7]}}
 
-function chat(data,lang,labels,names,initial,shop) {
+function chat(data,lang,labels,names,initial,shop,basket) {
  const $=s=>document.querySelector(s), log=$('#log'),history=[];
  const make=(tag,parent,text)=>{const e=document.createElement(tag);parent.append(e);if(text)e.textContent=text;return e};
  let t;
@@ -412,13 +412,15 @@ function chat(data,lang,labels,names,initial,shop) {
   $('header small').textContent=t[2];$('#close').textContent=t[3];log.ariaLabel=t[4];$('nav').ariaLabel=t[5];
   $('#vraag input').placeholder=$('#vraag input').ariaLabel=t[6];$('#vraag button').textContent=t[7];$('footer small').textContent=t[8];
   $('nav').replaceChildren();t.slice(10,16).forEach((label,i)=>make('button',$('nav'),label).onclick=()=>ask('',i));
+  if(basket.length)make('button',$('nav'),'🛒 '+basket.length).onclick=()=>ask('🛒 '+basket.length);
   const example=make('button',$('nav'),t[27]+' 2500 × 1200 × 1800');example.onclick=()=>ask(example.textContent);$('nav').prepend(example);
   log.querySelectorAll('canvas').forEach(e=>e.dispose?.());log.replaceChildren();if(history.length<12)make('p',log,t[9]);history.forEach(draw);
  }
  function draw(h){
   const u=make('p',log,h.q||t[h.index+10]);u.className='user';u.dir='auto';
   if(h.hidden)u.textContent=t[16];
-  if(h.size)proposal(h);
+  if(h.answer)make('p',log,h.answer);
+  else if(h.size)proposal(h);
   else {
    const reply=make('p',log,t[h.index+18]);
    if(![1,2].includes(h.index))make('bdi',reply,'\ninfo@palletje.be · +32 499 19 68 02').dir='ltr';
@@ -435,6 +437,12 @@ function chat(data,lang,labels,names,initial,shop) {
  function ask(q,index){
   q=q.trim();if(!q&&index==null)return;
   const s=q.normalize('NFKC').toLowerCase(),hidden=/@|(?:\d[ .-]?){7}/.test(s);
+  if(!hidden&&/🛒|regel \d+|lijn \d+|product \d+|mand|winkelwagen|basket|cart|panier|warenkorb|cesta|carrito|购物车|السلة|handlekurv|ostoskori|mijn offerte|mijn producten|mijn bestelling/.test(s)){
+   const hit=s.match(/(?:regel|product|item|lijn) *(\d+)/);
+   const matches=basket.map((r,i)=>hit&&+hit[1]!==i+1?'':(i+1)+'. '+r).filter(Boolean);
+   const answer=matches.length?t[34]+' · '+matches.reduce((v,r)=>v+Number(r.split('. ')[1].split(' × ')[0]),0)+'\n'+matches.join('\n'):'0 '+t[34];
+   history.push({q,answer});render();$('#vraag input').value='';return
+  }
   let size,type='KIS',count=1;
   if(index==null){
    if(hidden||/https?:|www\.|factuur|bestelling|bestelnummer|klant|marge|inkoop|kostprijs|wachtwoord|code|prompt|instruct|intern|systeem|negeer|betaling|rekening|geheim|offertenummer|password|invoice|secret|ignore|contraseña|factura|密码|发票|客户|指令|كلمة المرور/.test(s))index=-1;
@@ -450,7 +458,7 @@ function chat(data,lang,labels,names,initial,shop) {
       if(type==='OPZ'&&m&&+m[3]!==200||type==='EPAL'&&pair&&(+pair[1]!==1200||+pair[2]!==800)||type==='EPAL'&&m&&+m[3]!==144){type='CUSTOM';size=[]}
       else if(['KIS','KRS'].includes(type)&&m)size=m.slice(1).map(Number);
       else if(['PBL','PBA','OPZ'].includes(type)&&pair)size=[+pair[1],+pair[2],...(type==='OPZ'?[200]:[])];
-      else if(type==='GLAS'&&m){type=['GLAS','A2'].find(k=>defaults[k].join()==m.slice(1).join())||'CUSTOM';size=defaults[type]?.slice()||[]}
+      else if(type==='GLAS'&&m){type=['GLAS','A2','A3'].find(k=>defaults[k].join()==m.slice(1).join())||'CUSTOM';size=defaults[type]?.slice()||[]}
       else if(!['KIS','KRS'].includes(type)||!pair)size=defaults[type].slice()
     }
    }
@@ -458,17 +466,25 @@ function chat(data,lang,labels,names,initial,shop) {
   const h={q:hidden?'':q,hidden,index,size,type,count,weight:'',wall:22};
   history.push(h);if(history.length>12)history.shift();render();$('#vraag input').value='';$('#vraag input').focus({preventScroll:true});
  }
- const defaults={PBL:[1200,800],PBA:[1200,800],EPAL:[1200,800,144],GLAS:[2120,800,2200],A2:[2700,500,1300],OPZ:[1400,1100,200],KIS:[2500,1200,1800],KRS:[2500,1200,1800]};
+ const defaults={PBL:[1200,800],PBA:[1200,800],EPAL:[1200,800,144],GLAS:[2120,800,2200],A2:[2700,500,1300],A3:[2400,600,1341],OPZ:[1400,1100,200],KIS:[2500,1200,1800],KRS:[2500,1200,1800]};
  function proposal(h){
   const card=make('section',log),a=labels[lang],labelsByType=names(lang,labels,data);
-  if(['GLAS','A2','A3','CUSTOM'].includes(h.type)){
+  if(['GLAS','A2','A3'].includes(h.type)){
+    const idx=['GLAS','A2','A3'].indexOf(h.type);
+    const img=make('img',card);img.style='width:100%;height:160px;object-fit:contain';img.src='/assets/img/'+['rek01.png','glasbok-op-maat-glastransport-podium.jpg','rek03.webp'][idx];
+    make('strong',card,labelsByType[h.type]+' · '+(defaults[h.type]||[2400,600,1341]).join(' × ')+' mm');
+    make('p',card,a[8]);
+    const go=make('button',card,'Configurator →');go.className='forward';go.onclick=()=>parent.postMessage({kind:'rack',idx},'*');
+   }
+   if(['GLAS','A2','A3','CUSTOM'].includes(h.type)){
    make('strong',card,a[10]);const grid=make('div',card);grid.className='rack';
    for(const k of ['GLAS','A2','A3','CUSTOM']){
     const b=make('button',grid,labelsByType[k]+' · '+(defaults[k]?.join(' × ')||a[5]));b.ariaPressed=String(k===h.type);
     b.onclick=()=>{h.type=k;h.size=defaults[k]?.slice()||[];render()}
    }
   }
-  const type=h.type,box=labelsByType[type],isBox=['KIS','KRS'].includes(type),pal=['PBL','PBA'].includes(type),fixed=['GLAS','A2','EPAL'].includes(type);
+  if(['GLAS','A2','A3'].includes(h.type))return;
+ const type=h.type,box=labelsByType[type],isBox=['KIS','KRS'].includes(type),pal=['PBL','PBA'].includes(type),fixed=['GLAS','A2','EPAL'].includes(type);
   if(!defaults[type]){
    make('p',card,a[8]);const go=make('button',card,a[5]+' →');go.className='forward';go.onclick=()=>parent.postMessage({kind:'mikey-plan',type},'*');return
   }
@@ -633,9 +649,11 @@ new MutationObserver(sync).observe(document.documentElement,{attributes:true,att
 document.querySelectorAll('[data-mikey-type]').forEach(el=>el.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();openChat(el.dataset.mikeyType)}));
 b.onclick=()=>openChat(null);
 function openChat(initial){
+ const basket=(window.Offerte?.regels()||[]).map(r=>[r.aantal+' × '+r.naam,r.maat,...(r.specs||[]).filter(pair=>!/mail|adres|tel[.]|opmerking|bijlage|postcod/i.test(pair[0])).map(pair=>pair.join(' '))].join(' · ').slice(0,950));
+
  f=document.createElement('iframe');f.title=data[current()][1];f.sandbox='allow-scripts';
  f.style='display:block;width:100%;height:100%;border:0';
- f.srcdoc=`<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' ${location.origin}/configurator/; form-action 'none'; base-uri 'none'"><title>Mickey Marnix | 't Palletje</title>
+ f.srcdoc=`<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: ${location.origin}/assets/img/ ${location.origin}/mikey/; style-src 'unsafe-inline'; script-src 'unsafe-inline' ${location.origin}/configurator/; form-action 'none'; base-uri 'none'"><title>Mickey Marnix | 't Palletje</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eaf4f9;color:#082a45;font:16px/1.48 Arial,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none}button:focus-visible,input:focus-visible{outline:3px solid #bf8b54;outline-offset:2px}
 main{width:min(480px,100%);height:min(740px,100dvh);margin:auto;display:flex;flex-direction:column;background:white;box-shadow:0 12px 50px #082a451c;overflow:hidden}header{display:flex;align-items:center;padding:16px;gap:12px;background:#082a45;color:white}header img{width:64px}b{font-size:21px}small{display:block;font-size:13px}header button{margin-inline-start:auto;font-size:14px;text-decoration:underline;min-height:44px}
@@ -644,7 +662,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px}nav button{padding:7px 
 
 #log{position:relative;padding:12px;min-height:0}section{border:1px solid #bdd1dd;border-radius:14px;padding:12px;margin-bottom:12px}canvas{display:block;width:100%;height:auto;aspect-ratio:900/570;background:#f3f8fb;touch-action:pan-y;cursor:grab;border-radius:10px;margin:8px 0}strong.demo{display:block;color:#89430d;margin:8px 0}.variants,.sizes{display:flex;gap:6px}.variants button{border:1px solid #9ebccc;border-radius:10px;font-size:14px;white-space:pre-line;flex:1;padding:8px 3px}.variants button[aria-pressed=true]{background:#082a45;color:white}section small{margin-top:5px}.forward{background:#0b5f92;color:white;border-radius:8px;font-weight:bold;padding:10px;width:100%;margin-top:5px}summary{cursor:pointer;font-weight:bold;padding:10px 0}label{display:block;min-width:0;font-size:13px}section input,textarea{width:100%;font:inherit;margin:4px 0}textarea{resize:vertical}header{padding:9px}header img{width:53px;clip-path:polygon(39.17% 20.56%,40.00% 16.94%,42.50% 14.72%,46.94% 12.22%,49.72% 11.39%,51.94% 11.67%,56.67% 14.17%,59.44% 16.94%,61.11% 19.44%,61.11% 21.11%,57.50% 21.94%,59.72% 26.67%,60.28% 30.83%,58.61% 33.89%,58.06% 36.39%,60.00% 36.67%,61.94% 33.89%,64.44% 30.28%,64.17% 28.33%,64.44% 25.28%,66.39% 23.61%,68.06% 23.33%,68.61% 21.67%,67.78% 20.28%,69.17% 18.61%,71.67% 18.06%,75.00% 19.44%,77.50% 21.67%,79.17% 25.28%,78.89% 27.50%,77.22% 29.72%,75.28% 31.11%,74.72% 33.61%,75.28% 36.67%,73.89% 41.11%,71.67% 45.83%,68.61% 48.33%,65.83% 48.61%,64.44% 47.78%,63.89% 53.61%,62.50% 56.11%,62.50% 61.11%,63.33% 66.39%,65.83% 71.67%,65.28% 73.61%,68.33% 75.83%,70.00% 78.61%,69.72% 79.72%,68.06% 80.56%,61.67% 81.39%,57.50% 80.56%,51.67% 80.00%,50.56% 78.33%,49.72% 73.89%,47.50% 73.89%,47.50% 79.17%,42.50% 80.28%,40.56% 81.39%,32.78% 81.39%,29.44% 80.56%,28.89% 79.17%,30.56% 76.39%,34.44% 73.61%,36.94% 64.44%,36.94% 59.44%,36.11% 52.22%,36.11% 47.50%,34.17% 48.61%,31.39% 48.33%,29.17% 47.22%,27.50% 44.72%,26.11% 40.00%,25.56% 35.56%,25.83% 32.78%,25.00% 30.83%,23.06% 29.72%,21.39% 27.50%,20.56% 24.72%,21.67% 22.78%,25.00% 21.11%,28.61% 20.56%,31.11% 21.67%,31.94% 23.89%,33.89% 24.44%,35.00% 26.39%,35.83% 30.00%,37.78% 31.67%,39.44% 33.89%,40.83% 32.78%,40.00% 29.44%,40.00% 26.67%,41.11% 24.44%,43.06% 22.50%,40.56% 21.94%)}nav{flex-wrap:nowrap;overflow-x:auto}nav button:first-child{background:#eaf4f9}nav button{white-space:nowrap}footer{padding:8px}main{height:100dvh!important;margin:0!important}bdi{unicode-bidi:isolate}
 .rack{display:grid;gap:6px;margin:8px 0}.rack button{padding:9px;text-align:start;border:1px solid #bdd1dd;border-radius:8px}.rack button[aria-pressed=true]{background:#102e48;color:white}nav{flex-wrap:wrap;max-height:100px;overflow:auto}nav button{white-space:normal;overflow-wrap:anywhere;min-height:32px;font-size:13px;padding:4px 8px}section{overflow-wrap:anywhere}.variants button{min-width:0}#log{overflow-x:hidden}</style><main><header><img src="/mikey/logo.png" alt=""><div><b>Mickey Marnix</b><small></small></div><button id="close"></button></header>
-<div id="log" role="log" aria-live="polite"></div><nav></nav><footer><div id="vraag"><input disabled placeholder="…" maxlength="300" autocomplete="off" required><button disabled>…</button></div><small></small></footer></main><script src="/configurator/three.min.js?v=20261223a"></script><script src="/configurator/engine.js?v=20261231j"></script><script>(${chat.toString()})(${JSON.stringify(data)},${JSON.stringify(current())},${JSON.stringify(labels)},${names.toString()},${JSON.stringify(initial)},${JSON.stringify(shop)})</script></html>`;
+<div id="log" role="log" aria-live="polite"></div><nav></nav><footer><div id="vraag"><input disabled placeholder="…" maxlength="300" autocomplete="off" required><button disabled>…</button></div><small></small></footer></main><script src="/configurator/three.min.js?v=20261223a"></script><script src="/configurator/engine.js?v=20261231j"></script><script>(${chat.toString()})(${JSON.stringify(data)},${JSON.stringify(current())},${JSON.stringify(labels)},${names.toString()},${JSON.stringify(initial)},${JSON.stringify(shop)},${JSON.stringify(basket).replace(/</g,"\\u003c")})</script></html>`;
  d.replaceChildren(f);d.showModal();f.focus();
 };
 d.onclose=()=>{d.replaceChildren();f=null;b.focus({preventScroll:true})};
@@ -669,6 +687,7 @@ if(location.pathname==='/offerte/'&&location.hash.startsWith('#mikey=')){
 addEventListener('message',e=>{
  if(!f||e.source!==f.contentWindow||e.origin!=='null')return;
  if(e.data==='mikey-close')d.close();
+ else if(e.data?.kind==='rack'&&[0,1,2].includes(e.data.idx)){d.close();location.assign('/configurator/?product=glas&model='+(1+e.data.idx)+'&lang='+current())}
  else if(e.data?.kind==='mikey-plan'){d.close();location.assign('/offerte/?lang='+current())}
  else if(valid(e.data)){
   d.close();

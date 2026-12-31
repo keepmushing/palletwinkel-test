@@ -33,7 +33,7 @@
 
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261231m">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261231p">
 <link rel="stylesheet" href="/configurator/configurator.css?v=20261231j">
 <script type="application/ld+json">
 {
@@ -45,6 +45,7 @@
   ]
 }
 </script>
+<script>try{const theme=new URLSearchParams(location.search).get('stijl');if(['oud','wada'].includes(theme))sessionStorage.setItem('stijl',theme);if(sessionStorage.getItem('stijl')==='oud')document.documentElement.classList.add('origineel')}catch{}</script>
 </head>
 <body data-pagina="configurator">
 
@@ -138,17 +139,17 @@
         <span class="kiezer-naam">Krat</span>
         <span class="kiezer-uitleg">Open wanden met tussenruimte: lichter, en laat lucht door.</span>
       </button>
-      <button type="button" class="kiezer-kaart" id="los-hout">
+      <a href="/hout/" class="kiezer-kaart" id="los-hout">
         <span class="kiezer-beeld"><img src="/assets/img/houten-vloerpaneel-pallethout-werfvloer-podium.jpg" alt=""></span>
-        <span class="kiezer-naam"></span>
-        <span class="kiezer-uitleg"></span>
-      </button>
+        <span class="kiezer-naam">Hout en platen op maat</span>
+        <span class="kiezer-uitleg">Configureer</span>
+      </a>
       <button type="button" class="kiezer-kaart" id="grp-vloeren" data-kies="HVL">
         <span class="kiezer-beeld"><img src="/assets/img/houten-vloerpaneel-pallethout-werfvloer-podium.jpg?v=20261223a" alt="" loading="lazy"></span>
         <span class="kiezer-naam">Houten vloer of deksel</span>
         <span class="kiezer-uitleg">Latten op een frame, in de maat die u opgeeft.</span>
       </button>
-      <a class="kiezer-kaart" data-mikey-type="GLAS" href="/offerte/">
+      <a class="kiezer-kaart" href="/configurator/?product=glas">
         <span class="kiezer-beeld"><img src="/assets/img/glasbok-op-maat-glastransport-podium.jpg?v=20261223a" alt="" loading="lazy"><span class="kiezer-tag">3D</span></span>
         <span class="kiezer-naam">Glasbok</span>
         <span class="kiezer-uitleg">Voor glas dat niet mag breken of verschuiven.</span>
@@ -411,8 +412,8 @@
 <script src="/configurator/three.min.js?v=20261223a"></script>
 <script src="/configurator/engine.js?v=20261231j"></script>
 <script src="/assets/js/offerte.js?v=20261223a"></script>
-<script src="/configurator/app.js?v=20261231j"></script>
-<script src="/assets/js/site.js?v=20261231m"></script>
+<script src="/assets/js/rit.js"></script><script src="/configurator/app.js?v=20261231n"></script>
+<script src="/assets/js/site.js?v=20261231p"></script>
 <script>
 /* Intern blok: de CSV met nagelpunten en de zaaglijst zijn productiegegevens en
    horen niet bij wat een klant te zien krijgt. Zet aan met ?intern=1, uit met
@@ -530,6 +531,10 @@
   }
 })();
 </script>
-<script src="/assets/js/talen.js?v=20261231f"></script><script src="/assets/js/mikey.js?v=20261231m"></script>
-<script src="/assets/js/staffels.js?v=20261231c"></script><script src="/configurator/hout.js?v=20261231j"></script></body>
+<script src="/assets/js/talen.js?v=20261231f"></script><script src="/assets/js/mikey.js?v=20261231p"></script>
+<script src="/assets/js/racks.js"></script><script src="/assets/js/staffels.js?v=20261231c"></script><script>
+const productCode=new URLSearchParams(location.search).get("product");
+if(productCode==='opz')document.querySelector('[data-mikey-type="'+productCode.toUpperCase()+'"]').click();
+if(['platen','hout'].includes(productCode))location.replace('/hout/'+location.search);
+</script></body>
 </html>
