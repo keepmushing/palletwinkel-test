@@ -183,20 +183,7 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 10, 40000);
-  const l1 = new THREE.DirectionalLight(0xffffff, 1.1); l1.position.set(500, 1000, 2000); scene.add(l1);
-  const l2 = new THREE.DirectionalLight(0xffffff, .6); l2.position.set(-500, -1000, -2000); scene.add(l2);
-  scene.add(new THREE.AmbientLight(0xffffff, .55));
-  /* Houtkleuren van de onderdelen.
-     Deze stonden op geel-oranje tinten en liepen daardoor uit de pas met de
-     productpictogrammen op de site. Die zijn opgemeten: het hout daar is een
-     bleke, warme creme (#f1d3b6 is veruit de dominante tint) met schaduwvlakken
-     tot ongeveer #7c5431. De waarden hieronder komen uit die meting, waarbij de
-     oude verhouding licht/donker bewaard blijft: dekvlakken het lichtst,
-     blokken en palen het donkerst, zodat de opbouw leesbaar blijft in 3D. */
-  const COL = { lat: 0xf1d3b6, dwarslat: 0xdcbb9a, blok: 0x9b7150, ligger: 0xe8cbab, onderlat: 0xdcbb9a, balk: 0x9b7150, kaderbalk: 0xb28761,
-    wandlat: 0xf2d4b9, kopwandlat: 0xe0c1a0, staander: 0xb98f6b, deksellat: 0xf1d3b6, dekselbalk: 0xb98f6b, paal: 0x9b7150 };
-  const mats = Object.fromEntries(Object.entries(COL).map(([k, c]) => [k, new THREE.MeshStandardMaterial({ color: c, roughness: .85 })]));
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x6f4e30, transparent: true, opacity: .35 });
+  const {mats,edgeMat}=window.PalletEngine.woodScene(THREE,scene);
   let group = new THREE.Group(); scene.add(group);
 
   const orbit = { theta: .8, phi: 1.05, r: 2600, target: new THREE.Vector3() };
@@ -220,7 +207,7 @@
   function fitCamera() {
     if (!current) return;
     const g = current.g, d = Math.max(g.footprint.L, g.footprint.W, g.height);
-    orbit.theta = .8; orbit.phi = g.wall ? 1.35 : 1.05; orbit.r = d * 1.9 + 400; orbit.target.set(0, 0, 0); applyCam();
+    orbit.theta = .8; orbit.phi = g.wall ? 1.35 : 1.05; orbit.r = d * 2.12 + 400; orbit.target.set(0, 0, 0); applyCam();
   }
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight, pr = renderer.getPixelRatio();
@@ -229,20 +216,96 @@
   function render() { resize(); renderer.render(scene, camera); }
   window.addEventListener('resize', render);
 
+  // Houd de productgeometrie intact voor CSV en offerte. Alleen de weergave draait.
+  function fittings(c,g,panels,options) {
+    const {front,lid,base}=panels;
+    const steel=new THREE.MeshStandardMaterial({color:0x9ca9b4,roughness:.48,metalness:.18});
+    function block(parent,x,y,z,w,h,d,material=steel){
+      const shape=new THREE.BoxGeometry(w,h,d),m=new THREE.Mesh(shape,material);
+      m.position.set(x,y,z);parent.add(m);return m
+    }
+    function sign(parent,word,x,y,z,w,h,ink,paper){
+      const bitmap=document.createElement('canvas');bitmap.width=384;bitmap.height=192;
+      const ctx=bitmap.getContext('2d');ctx.fillStyle=paper;ctx.fillRect(0,0,384,192);
+      ctx.strokeStyle=ctx.fillStyle=ink;ctx.lineWidth=10;ctx.strokeRect(7,7,370,178);
+      ctx.font='bold 142px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(word,192,103);
+      const mat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(bitmap),transparent:true,side:THREE.DoubleSide});
+      const plane=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);plane.position.set(x,y,z);parent.add(plane)
+    }
+    const box=c.product.kind==='box',face=box?front:base;
+    if(!face.children.length)return;
+    const bounds=new THREE.Box3().setFromObject(face),top=bounds.max.y,Z=bounds.max.z;
+    const L=bounds.max.x-bounds.min.x,H=top-bounds.min.y;
+    if(options.ht){
+      const w=Math.min(245,L*.26,H*1.6);
+      sign(face,'HT',-L*.27,box?top-H*.35:bounds.min.y+H*.5,Z+3,w,w*.5,'#402817','#dfba83')
+    }
+    if(!box)return;
+    if(options.poTray){
+      const w=Math.min(320,L*.34,H*.76),h=w*.72,x=L*.24,y=top-H*.35;
+      block(front,x,y,Z+6,w,h,12,new THREE.MeshStandardMaterial({color:0x476179}));
+      sign(front,'PO',x,y,Z+13,w*.91,h*.80,'#17324b','#f2f6f7');
+      block(front,x,y-h*.45,Z+15,w,h*.10,7)
+    }
+    if(options.hingingCover&&lid.children.length){
+      const bb=new THREE.Box3().setFromObject(lid);
+      const w=Math.min(135,L*.18);
+      for(const x of [-L*.31,L*.31]){
+        const y=bb.min.y;
+        block(front,x,top-w*.37,Z+5,w,w*.73,9);
+        block(lid,x,y+c.latType.height+4,bb.max.z-w*.35,w,w*.7,8);
+        const pin=new THREE.Mesh(new THREE.CylinderGeometry(w*.09,w*.09,w*1.15,16),steel);
+        pin.rotation.z=Math.PI/2;pin.position.set(x,y,bb.max.z+8);lid.add(pin);
+        for(const dx of [-.32,.32])block(front,x+w*dx,top-w*.46,Z+11,10,10,4,new THREE.MeshBasicMaterial({color:0x33404a}))
+      }
+    }
+  }
+  function stackKit(panels){
+    let top=-Infinity;
+    for(const [key,panel] of Object.entries(panels)){
+      if(!panel.children.length)continue;
+      if(key==='front'||key==='back')panel.rotation.x=key==='front'?-Math.PI/2:Math.PI/2;
+      if(key==='left'||key==='right')panel.rotation.z=key==='left'?-Math.PI/2:Math.PI/2;
+      panel.updateMatrixWorld(true);
+      const box=new THREE.Box3().setFromObject(panel),center=box.getCenter(new THREE.Vector3());
+      panel.position.set(-center.x,Number.isFinite(top)?top+3-box.min.y:0,-center.z);
+      top=box.max.y+panel.position.y;
+    }
+    const center=new THREE.Box3().setFromObject(group).getCenter(new THREE.Vector3());
+    group.position.sub(center)
+  }
+
   function draw(c, g) {
+    group.traverse(mesh=>{
+      mesh.geometry?.dispose();
+      if(mesh.material&&mesh.material!==edgeMat&&!Object.values(mats).includes(mesh.material)){
+        mesh.material.map?.dispose();mesh.material.dispose()
+      }
+    });
     scene.remove(group); group = new THREE.Group();
+    const panels=Object.fromEntries(['base','lid','front','back','left','right'].map(k=>[k,new THREE.Group()]));
+    Object.values(panels).forEach(panel=>group.add(panel));
     // engine X,Y,Z (Z up) → three x, y(=Z), z(=−Y); centred on the footprint and on the vertical extent
     const zs = g.parts.flatMap(p => [p.z - p.sz / 2, p.z + p.sz / 2]);
     const zMid = (Math.min(...zs) + Math.max(...zs)) / 2;
     g.parts.forEach(p => {
       // walls are drawn standing up: engine Y = height → three y, engine Z (thickness) → three z
       const geo = g.wall ? new THREE.BoxGeometry(p.sx, p.sy, p.sz) : new THREE.BoxGeometry(p.sx, p.sz, p.sy);
+      E.timberUV(geo,p);
       const mesh = new THREE.Mesh(geo, mats[p.kind] || mats.lat);
       if (g.wall) mesh.position.set(p.x - g.footprint.L / 2, p.y - g.footprint.W / 2, p.z - zMid);
       else mesh.position.set(p.x - g.footprint.L / 2, p.z - zMid, -(p.y - g.footprint.W / 2));
       mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat));
-      group.add(mesh);
+      let key='base';
+      if(c.product.kind==='box'){
+        if(p.kind.startsWith('deksel'))key='lid';
+        else if(p.kind==='wandlat'||p.kind==='staander'&&(p.y<0||p.y>c.outerW))key=p.y<c.outerW/2?'front':'back';
+        else if(p.kind==='kopwandlat'||p.kind==='staander')key=p.x<c.outerL/2?'left':'right'
+      }
+      panels[key].add(mesh)
     });
+    fittings(c,g,panels,current.inp.options);
+    if(current.inp.options.kit&&c.product.kind==='box')stackKit(panels);
     scene.add(group);
   }
 
@@ -281,8 +344,53 @@
     sheetWrap.classList.toggle('hidden', rawToggle.checked);
   });
 
+const shop={
+ nl:['Bestellen','Controleer je bestelling','Proef · Er wordt niets besteld of betaald.','Per stuk','Totaal excl. btw','Terug','Prijsdemo · fictieve bedragen','Excl. vervoer en opties','Aantal'],
+ fr:['Commander','Vérifiez votre commande','Démo · Aucune commande ni paiement.','Prix unitaire','Total HT','Retour','Prix fictifs','Hors transport et options','Quantité'],
+ en:['Order','Review your order','Demo · No order or payment.','Unit price','Total excl. VAT','Back','Demo prices · fictional','Excludes transport and options','Quantity'],
+ de:['Bestellen','Bestellung prüfen','Demo · Keine Bestellung oder Zahlung.','Stückpreis','Gesamt ohne MwSt.','Zurück','Fiktive Preise','Ohne Versand und Optionen','Menge'],
+ es:['Pedir','Revise su pedido','Demo · Sin pedido ni pago.','Precio unitario','Total sin IVA','Volver','Precios ficticios','Sin transporte ni opciones','Cantidad'],
+ zh:['下单','核对订单','演示 · 不会下单或付款。','单价','税前合计','返回','模拟价格','不含运费和选项','数量'],
+ ar:['اطلب','راجع طلبك','تجربة دون طلب أو دفع','سعر الوحدة','الإجمالي دون ضريبة','رجوع','أسعار افتراضية','دون النقل والخيارات','الكمية'],
+ nb:['Bestill','Se over bestillingen','Demo · Ingen bestilling eller betaling.','Enhetspris','Totalt ekskl. mva.','Tilbake','Fiktive priser','Uten frakt og tillegg','Antall'],
+ fi:['Tilaa','Tarkista tilaus','Demo · Ei tilausta tai maksua.','Yksikköhinta','Yhteensä ilman alv:tä','Takaisin','Esimerkkihinnat','Ei sisällä kuljetusta eikä lisävalintoja','Määrä']
+};
+  window.shopLabels=shop;
+  const qty=$('#bestelAantal'),buy=document.createElement('button'),price=document.createElement('div'),review=document.createElement('dialog');
+  buy.type='button';buy.className='primary';buy.id='bestellen';buy.style.background='#00675c';
+  $('#toevoegen').after(buy);qty.closest('.grid2').after(price);price.id='prijsNu';
+  price.style.cssText='padding:14px 16px;background:#edf5f5;border-left:4px solid #08786d;margin:10px 0;border-radius:6px;line-height:1.55';
+  document.body.append(review);review.style.cssText='max-width:min(420px,92vw);border:1px solid #bfd2df;border-radius:16px;padding:24px;color:#102b46';
+  let order=null;
+  function refreshOrder(v){
+    if(review.open)review.close();
+    const l=document.documentElement.lang,t=shop[l]||shop.nl;
+    buy.textContent=t[0];buy.disabled=true;price.replaceChildren();order=null;
+    const n=qty.valueAsNumber;
+    if(!v||!qty.checkValidity()||!Number.isInteger(n)||n<1||n>100000){price.textContent=t[8]+' / mm —';return}
+    const {c,g}=v,{length:L,width:W,height:H}=c;
+    const cents=E.demoCents(c.type,g,n);
+    const money=x=>(x/100).toLocaleString(l,{style:'currency',currency:'EUR'});
+    const line=(el,tag,s)=>{let item=document.createElement(tag);item.textContent=s;item.style.display='block';el.append(item);return item};
+    line(price,'strong',t[6]).style.color='#864306';
+    line(price,'div',t[3]+' · '+money(cents));
+    line(price,'strong',t[4]+' · '+money(cents*n)).style.fontSize='20px';
+    line(price,'small',t[7]);buy.disabled=false;
+    order=()=>{
+      review.replaceChildren();line(review,'h2',t[1]);line(review,'b',$('#title').textContent);
+      line(review,'p',[g.outer.L,g.outer.W,g.outer.H].join(' × ')+' mm · '+t[8]+' '+n);
+      review.append(price.cloneNode(true));review.lastChild.removeAttribute('id');
+      line(review,'p',t[2]);const back=line(review,'button',t[5]);back.type='button';back.className='primary';back.onclick=()=>review.close();review.showModal()
+    }
+  }
+  buy.onclick=()=>{refreshOrder(current);order?.()};
+  qty.addEventListener('input',()=>refreshOrder(current));
+  new MutationObserver(()=>refreshOrder(current)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   // ---- update ----
   function update() {
+    const hinge=$('[name=hingingCover]'),cover=$('[name=cover]');
+    hinge.disabled=!cover.checked;
+    if(hinge.disabled)hinge.checked=false;
     const inp = readInputs();
     const c = E.compute(inp);
     const P = c.product;
@@ -290,6 +398,7 @@
     $('.stepper[data-key=onderlattenCount]').classList.toggle('hidden', !(inp.onderlatten && !['PBL', 'KIP', 'KRP'].includes(c.type) && P.kind !== 'floor' && P.kind !== 'wall'));
     $('#balkTypeRow').classList.toggle('hidden', !(P.kind === 'wall' && inp.balken));
     if (!c.valid) {
+      refreshOrder(null);
       /* Buiten bereik gaf enkel een grijs regeltje met de grenzen erin, terwijl
          het 3D-vlak leeg werd en de knop "Toevoegen aan offerte" gewoon
          aanklikbaar bleef en niets deed. De klant wist dus niet wat er scheelde.
@@ -307,8 +416,8 @@
     $('#gapNote').classList.remove('fout');
     zetToevoegen(true);
     const g = E.geometry(c);
-    const first = !current || current.c.type !== c.type;
-    current = { c, g, inp };
+    const first = !current || current.c.type !== c.type || current.inp.options.kit!==inp.options.kit;
+    current = { c, g, inp }; refreshOrder(current);
     $('#gapNote').textContent = P.kind === 'box'
       ? `Binnenmaat ${c.innerL} × ${c.innerW} × ${c.innerH} mm · buitenmaat ${g.outer.L} × ${g.outer.W} × ${g.outer.H} mm (staanders en deksel inbegrepen) · latten ${c.latType.label}`
       : `Werkelijke tussenafstand: ${c.gap} mm · lattype ${c.latType.label} mm`;

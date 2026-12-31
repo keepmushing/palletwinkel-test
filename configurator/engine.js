@@ -398,6 +398,65 @@
     return lines.join('\r\n') + '\r\n';
   }
 
-  root.PalletEngine = { LIMITS, DIST_20, DIST_40, distOptions, LAT_TYPES, BALK_TYPES, STAANDER_TYPES, PRODUCTS,
+  // Alleen testbedragen in centen, nooit als commerciële prijs doorgeven.
+  function demoCents(type,g,n) {
+    const {L,W}=g.outer;
+    if(type==='PBL')return Math.round((n>=200?1050:n>=100?1100:n>=40?1150:1200)*L*W/960000);
+    if(type==='EPAL')return 1900;
+    const wood=g.parts.filter(part=>part.kind!=='steel');
+    const volume=wood.reduce((sum,p)=>sum+p.sx*p.sy*p.sz,0)/1e9;
+    const setup=type==='OPZ'?1600:type.startsWith('K')?3600:500;
+    return Math.round(setup+volume*62000+wood.length*42)
+  }
+  // Shared by the full configurator and Mikey. Warm birch, neutral fill.
+  let grain;
+  function grainMap(THREE){
+    if(grain)return grain;
+    const c=document.createElement('canvas');
+    c.width=512;c.height=128;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,512,128);
+    let state=71;
+    const random=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+    for(let i=0;i<165;i++){
+      const x=random()*640-128,y=random()*128;
+      ctx.strokeStyle='rgba(137,87,45,'+(.03+random()*.13)+')';
+      ctx.lineWidth=.25+random()*1.25;
+      ctx.beginPath();ctx.moveTo(x,y);
+      ctx.quadraticCurveTo(x+80,y+random()*5-2.5,x+50+random()*250,y);
+      ctx.stroke();
+    }
+    grain=new THREE.CanvasTexture(c);
+    grain.wrapS=grain.wrapT=THREE.RepeatWrapping;
+    grain.anisotropy=4;
+    return grain;
+  }
+  // Align grain with the long side on each face of the unrotated box.
+  function timberUV(geo,p){
+    const {width:w,height:h,depth:d}=geo.parameters;
+    const uv=geo.attributes.uv;
+    for(let i=0;i<uv.count;i++){
+      const a=i<8?d:w,b=i>=8&&i<16?d:h;
+      const x=uv.getX(i),y=uv.getY(i);
+      uv.setXY(i,(a>b?x:y)*Math.max(a,b)/1600+p.x/830,
+        (a>b?y:x)*Math.min(a,b)/160+(p.y+p.z)/415);
+    }
+  }
+  function woodScene(THREE,scene){
+    const key=new THREE.DirectionalLight(0xfffaf3,.63);
+    key.position.set(500,1450,1600);
+    const fill=new THREE.DirectionalLight(0xfff8ef,.4);
+    fill.position.set(-500,-1000,-1900);
+    scene.add(key,fill,new THREE.AmbientLight(0xfffbf6,.63));
+    const colors={steel:0xabb4bb,lat:0xebcdaf,dwarslat:0xe2c1a0,blok:0xcca782,
+      ligger:0xe8cbab,onderlat:0xe1bf9c,balk:0xd5b18d,kaderbalk:0xd8b48f,
+      wandlat:0xe8caaa,kopwandlat:0xeacbad,staander:0xddba97,deksellat:0xebcdaf,
+      dekselbalk:0xddba97,paal:0xd5b18d};
+    const mats=Object.fromEntries(Object.entries(colors).map(([k,color])=>
+      [k,new THREE.MeshStandardMaterial({color,roughness:.92,map:k==='steel'?null:grainMap(THREE)})]));
+    const edgeMat=new THREE.LineBasicMaterial({color:0x805a35,transparent:true,opacity:.19});
+    return {mats,edgeMat};
+  }
+  root.PalletEngine = { timberUV, woodScene, demoCents, LIMITS, DIST_20, DIST_40, distOptions, LAT_TYPES, BALK_TYPES, STAANDER_TYPES, PRODUCTS,
     compute, geometry, cutList, csv, countSlats, actualGap, positionsX, spread, flushCount };
 })(typeof module !== 'undefined' ? module.exports : window);

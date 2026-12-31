@@ -34,7 +34,7 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20261231e">
-<link rel="stylesheet" href="/configurator/configurator.css?v=20261223a">
+<link rel="stylesheet" href="/configurator/configurator.css?v=20261231j">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -138,28 +138,33 @@
         <span class="kiezer-naam">Krat</span>
         <span class="kiezer-uitleg">Open wanden met tussenruimte: lichter, en laat lucht door.</span>
       </button>
+      <button type="button" class="kiezer-kaart" id="los-hout">
+        <span class="kiezer-beeld"><img src="/assets/img/houten-vloerpaneel-pallethout-werfvloer-podium.jpg" alt=""></span>
+        <span class="kiezer-naam"></span>
+        <span class="kiezer-uitleg"></span>
+      </button>
       <button type="button" class="kiezer-kaart" id="grp-vloeren" data-kies="HVL">
         <span class="kiezer-beeld"><img src="/assets/img/houten-vloerpaneel-pallethout-werfvloer-podium.jpg?v=20261223a" alt="" loading="lazy"></span>
         <span class="kiezer-naam">Houten vloer of deksel</span>
         <span class="kiezer-uitleg">Latten op een frame, in de maat die u opgeeft.</span>
       </button>
-      <a class="kiezer-kaart" href="/offerte/">
-        <span class="kiezer-beeld"><img src="/assets/img/glasbok-op-maat-glastransport-podium.jpg?v=20261223a" alt="" loading="lazy"><span class="kiezer-tag">Op tekening</span></span>
+      <a class="kiezer-kaart" data-mikey-type="GLAS" href="/offerte/">
+        <span class="kiezer-beeld"><img src="/assets/img/glasbok-op-maat-glastransport-podium.jpg?v=20261223a" alt="" loading="lazy"><span class="kiezer-tag">3D</span></span>
         <span class="kiezer-naam">Glasbok</span>
         <span class="kiezer-uitleg">Voor glas dat niet mag breken of verschuiven.</span>
       </a>
-      <a class="kiezer-kaart" href="/offerte/">
-        <span class="kiezer-beeld"><img src="/assets/img/opzetrand-europallet-stapelen-podium.jpg?v=20261223a" alt="" loading="lazy"><span class="kiezer-tag">Op tekening</span></span>
+      <a class="kiezer-kaart" data-mikey-type="OPZ" href="/offerte/">
+        <span class="kiezer-beeld"><img src="/assets/img/opzetrand-europallet-stapelen-podium.jpg?v=20261223a" alt="" loading="lazy"><span class="kiezer-tag">3D</span></span>
         <span class="kiezer-naam">Opzetrand</span>
         <span class="kiezer-uitleg">Standaard of op maat, om te stapelen en te stockeren.</span>
       </a>
       <a class="kiezer-kaart" href="/offerte/">
-        <span class="kiezer-beeld"><img src="/assets/img/houten-skid-zware-machine-transport-podium.jpg?v=20261223a" alt="" loading="lazy"><span class="kiezer-tag">Op tekening</span></span>
+        <span class="kiezer-beeld"><img src="/assets/img/houten-skid-zware-machine-transport-podium.jpg?v=20261223a" alt="" loading="lazy"><span class="kiezer-tag">3D</span></span>
         <span class="kiezer-naam">Constructie op maat</span>
         <span class="kiezer-uitleg">Skids, transportwiegen, machineverpakking en meer.</span>
       </a>
       <a class="kiezer-kaart" href="/offerte/">
-        <span class="kiezer-beeld kiezer-beeld-podium"><svg class="kiezer-schets" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8h28l10 10v38H12z"/><path d="M40 8v10h10"/><path d="M19 22h14M19 28h8"/><path d="M38 52l14-22 4 3-14 22-5 2z"/></svg><span class="kiezer-tag">Op tekening</span></span>
+        <span class="kiezer-beeld kiezer-beeld-podium"><svg class="kiezer-schets" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8h28l10 10v38H12z"/><path d="M40 8v10h10"/><path d="M19 22h14M19 28h8"/><path d="M38 52l14-22 4 3-14 22-5 2z"/></svg><span class="kiezer-tag">3D</span></span>
         <span class="kiezer-naam">Iets anders</span>
         <span class="kiezer-uitleg">Beschrijf wat u nodig hebt. Foto, schets of tekening volstaat.</span>
       </a>
@@ -205,7 +210,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="hide-kist">
       <h2>Uitvoering</h2>
       <p class="note">Beginwaarden volgen uit de afmetingen en het gewicht. Pas ze aan met de knoppen; <button type="button" class="link" id="resetOv">herstel automatisch</button>.</p>
       <div class="grid2" id="steppers">
@@ -404,9 +409,9 @@
 </dialog>
 
 <script src="/configurator/three.min.js?v=20261223a"></script>
-<script src="/configurator/engine.js?v=20261223a"></script>
+<script src="/configurator/engine.js?v=20261231j"></script>
 <script src="/assets/js/offerte.js?v=20261223a"></script>
-<script src="/configurator/app.js?v=20261223a"></script>
+<script src="/configurator/app.js?v=20261231j"></script>
 <script src="/assets/js/site.js?v=20261231e"></script>
 <script>
 /* Intern blok: de CSV met nagelpunten en de zaaglijst zijn productiegegevens en
@@ -513,7 +518,7 @@
   const MAP = { pallet: "pallet", pallets: "pallet", blokpallet: "PBL", balkpallet: "PBA",
     kist: "kist", kisten: "kist", exportkist: "kist", exportkisten: "kist",
     krat: "krat", kratten: "krat",
-    vloer: "HVL", vloeren: "HVL", platen: "HVL", hout: "HVL", deksel: "HVL", deksels: "HVL" };
+    vloer: "HVL", vloeren: "HVL",  deksel: "HVL", deksels: "HVL" };
   const ANKERS = { "#grp-palletten": "pallet", "#grp-kisten": "kist", "#grp-kratten": "krat" };
   const gevraagd = (new URLSearchParams(location.search).get("product") || "").toLowerCase();
   const doel = MAP[gevraagd] || (/^[a-z]{2,4}$/.test(gevraagd) ? gevraagd.toUpperCase() : "");
@@ -525,6 +530,6 @@
   }
 })();
 </script>
-<script src="/assets/js/talen.js?v=20261231f"></script><script src="/assets/js/mikey.js?v=20261231d"></script>
-<script src="/assets/js/staffels.js?v=20261231c"></script></body>
+<script src="/assets/js/talen.js?v=20261231f"></script><script src="/assets/js/mikey.js?v=20261231j"></script>
+<script src="/assets/js/staffels.js?v=20261231c"></script><script src="/configurator/hout.js?v=20261231j"></script></body>
 </html>

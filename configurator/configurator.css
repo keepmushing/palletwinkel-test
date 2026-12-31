@@ -23,7 +23,7 @@ form.panel{border-color:var(--line)}
 
 
 /* ---------- productbalk: de tabs uit app.js ---------- */
-.productbar{position:sticky;top:var(--kop);z-index:55;background:var(--sky);border-bottom:1px solid #cfe0eb}
+.productbar{position:relative;z-index:55;background:var(--sky);border-bottom:1px solid #cfe0eb}
 .topbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:62px;padding:10px 0}
 .topbar .eyebrow{flex:none;padding-top:1px}
 .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -211,3 +211,20 @@ dialog.ob-dialoog{max-width:980px;width:calc(100% - 32px);max-height:calc(100dvh
   .ob-kop{padding:0 34px}
   .ob-keuzes{grid-template-columns:1fr}
 }
+
+#canvas{scroll-margin-top:calc(var(--kop) + 10px)}
+#bestellen:disabled{opacity:.5;cursor:not-allowed}
+#timber{width:min(490px,94vw);margin:auto;padding:22px;border:1px solid #bfd2df;border-radius:20px;color:#142c45;max-height:92dvh;overflow:auto}
+#timber::backdrop{background:#102b4680}
+#timber button{cursor:pointer;background:none;color:#175584;border:0;font:inherit;font-weight:bold;padding:6px 0}
+#timber .leave{float:inline-end;font-size:26px;padding:0 6px}
+#timber form,#timber label{display:grid;gap:6px;min-width:0}
+#timber form{margin:8px 0 0;padding:0;border:0;box-shadow:none;gap:10px}
+#timber .dimensions,#timber .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#timber select,#timber input{width:100%;min-width:0;padding:10px;border:1px solid #bccedc;background:white;color:inherit;font:inherit;border-radius:9px}
+#timber canvas{width:100%;height:auto;display:block}
+#timber output{white-space:pre-line;background:#eff5f9;padding:12px;border-radius:10px;font-size:14px;line-height:1.55}
+#timber .actions button{background:#142c45;color:white;padding:10px;border-radius:14px;font-size:14px}
+#timber .actions .checkout{background:#00675c}
+#timber .actions :disabled{opacity:.5}
+#timber p:empty{display:none}
