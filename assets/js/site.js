@@ -230,7 +230,11 @@
       const term = accentloos(zoekveld.value.trim());
       zoeklijst.innerHTML = '';
       if (term.length < 2) return;
-      const treffers = index.map(it => {
+      const translate = window.palletText || (s => s);
+      const treffers = index.map(source => {
+        const it = {...source, titel:translate(source.titel), soort:translate(source.soort), tekst:translate(source.tekst)};
+        if (document.documentElement.lang !== 'nl' && it.tekst === source.tekst) it.tekst = '';
+
         const t = accentloos(it.titel), x = accentloos(it.tekst);
         let score = 0;
         if (t.startsWith(term)) score = 3; else if (t.includes(term)) score = 2; else if (x.includes(term)) score = 1;
@@ -252,7 +256,11 @@
                       `<span class="fragment">${markeer(it.tekst, term)}</span>`;
         b.addEventListener('click', () => {
           sluitZoek();
-          if (it.url) { location.href = it.url; return; }
+          if (it.url) {
+            const url = new URL(it.url,location.href);
+            if(url.origin === location.origin)url.searchParams.set('lang',document.documentElement.lang);
+            location.href = url.href; return;
+          }
           if (it.details) { it.details.hidden = false; it.details.open = true; }
           const doel = $(it.doel);
           if (doel) doel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -314,7 +322,7 @@
       const terms = raw.split(/\s+/).filter(Boolean).flatMap(t => (synonyms[t] || t).split(' '));
       let count = 0;
       items.forEach(d => {
-        const show = raw ? terms.every(t => searchable.get(d).includes(t))
+        const show = raw ? terms.every(t => searchable.get(d).includes(t) || normalize(d.textContent).includes(t))
                          : (selected === null ? d.dataset.popular === 'true' : d.dataset.topic === selected);
         d.hidden = !show; if (!show) d.open = false; if (show) count++;
       });
@@ -546,7 +554,13 @@
       const s = document.createElement('div');
       s.className = 'slide' + (n === 0 ? ' on' : '') + (f.render ? ' render' : '');
       const img = new Image();
-      if(n===0) img.src=metStempel(f.src); else img.dataset.src=metStempel(f.src); img.alt = f.bijschrift; img.loading = 'lazy'; img.decoding = 'async';
+      const firstRender = n === 0 && f.render && vak.classList.contains('photo');
+      img.alt = f.bijschrift;
+      img.loading = firstRender ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      if (firstRender) img.fetchPriority = 'low';
+      if (n === 0) img.src = metStempel(f.src);
+      else img.dataset.src = metStempel(f.src);
       img.onerror = () => { s.classList.add('mist'); img.remove(); };   // geen bestand? dan een blauw vlak
       /* Op een productkaart (.photo, verhouding 1,35) vult een foto (geen render)
          met bijna dezelfde verhouding het vak helemaal, als banner: bij 1,30-1,40
@@ -612,50 +626,6 @@
       }
     }
   });
-
-  /* --- productkaarten: eerst een icoon, dan de foto ---
-     Feedback Durieu (okt 2026): de kaarten openen rustig met een icoon. Om de
-     vijf seconden wordt één willekeurige kaart een foto, tot ze allemaal een
-     foto tonen. Het aftellen begint pas als de kaarten in beeld komen; anders
-     is alles al voorbij voor de bezoeker zo ver gescrold is. Wie een kaart
-     aanwijst of er met het toetsenbord op komt, krijgt die foto meteen. Vraagt
-     het systeem om minder beweging, dan staan de foto's er meteen.
-     Werkt op elk .photo-vak met data-icoon; het icoon is
-     /assets/img/iconen/<data-icoon>.svg. */
-  const ICOON_TEMPO = 5000;
-  const iconVakken = $$('.photo[data-icoon]').filter(v => v.querySelector('.slide'));
-  if (iconVakken.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    iconVakken.forEach(vak => {
-      const ic = document.createElement('div');
-      ic.className = 'foto-icoon';
-      ic.setAttribute('aria-hidden', 'true');
-      ic.style.setProperty('--icoon', `url("/assets/img/iconen/${vak.dataset.icoon}.svg?v=${ASSET_V}")`);
-      ic.append(document.createElement('span'));
-      vak.append(ic);
-      vak.classList.add('met-icoon');
-    });
-
-    let wachtrij = iconVakken.slice(), klok = null;
-    const onthul = vak => {
-      if (!vak.classList.contains('met-icoon')) return;
-      vak.classList.remove('met-icoon');
-      wachtrij = wachtrij.filter(v => v !== vak);
-      if (!wachtrij.length && klok) clearInterval(klok);
-    };
-    iconVakken.forEach(vak => {
-      const kaart = vak.closest('.card') || vak;
-      kaart.addEventListener('pointerenter', () => onthul(vak));
-      kaart.addEventListener('focusin', () => onthul(vak));
-    });
-    const tik = () => { if (wachtrij.length) onthul(wachtrij[Math.floor(Math.random() * wachtrij.length)]); };
-    const start = () => { if (!klok) klok = setInterval(tik, ICOON_TEMPO); };
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(en => {
-        if (en.some(e => e.isIntersecting)) { start(); io.disconnect(); }
-      }, { rootMargin: '0px 0px -30% 0px' });
-      io.observe(iconVakken[0].closest('.grid') || iconVakken[0]);
-    } else start();
-  }
 
   /* --- het fotoalbum (lightbox) ---
      De markup stond met de hand in drie pagina's, terwijl er op vier pagina's

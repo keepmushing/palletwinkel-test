@@ -1298,23 +1298,8 @@ body[data-pagina="home"] main>section.op-lucht:not(#contact){background:#fff}
 /* ---------- Vertrouwensstrook: iconen in de kleur naast de herofoto ---------- */
 .trust-item svg{color:#031c30}
 
-/* ---------- Productkaarten: icoon eerst, dan de foto (site.js, blok 6) ----------
-   Het blauwe bijschrift en de teller gaan weg op de kaarten; in het album
-   (lightbox) staat het bijschrift er nog.
-   Het fotovak is een banner over de volle kaartbreedte in --podium. De acht
-   productrenders (<naam>-podium.jpg) hebben sinds 3 okt 2026 exact die kleur
-   als achtergrond (vroeger elk een eigen grijs, en de kist een witte rechthoek
-   op grijs), dus beeld en vak lopen naadloos in elkaar over, net als het icoon
-   ervoor. Padding en achtergrond van de slides: zie ".photo .slide" bovenaan.
-   Andere kleur nodig? Dan moeten de renders mee: zie README, "Productrenders". */
 :root{--podium:#f3f8fb}
 .photo[data-album]{background:var(--podium)}
-.photo .foto-icoon{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:var(--podium);
-  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s ease,visibility 0s linear .9s}
-.photo.met-icoon .foto-icoon{opacity:1;visibility:visible;transition:none}
-.foto-icoon span{width:42%;max-width:150px;aspect-ratio:1;background:#031c30;
-  -webkit-mask:var(--icoon) center/contain no-repeat;mask:var(--icoon) center/contain no-repeat}
-.photo.met-icoon .photo-nav,.photo.met-icoon .dots{visibility:hidden}
 .photo .slide .bijschrift,.photo .foto-teller{display:none}
 
 /* ---------- Footer, okt 2026 ----------
@@ -1368,3 +1353,11 @@ html[dir=rtl] .skip:not(:focus){left:auto;right:-9999px}
 #betaalproef label{display:flex;align-items:center;gap:12px;padding:12px;background:white;margin:6px 0;border-radius:8px;font-size:15px;cursor:pointer}
 #betaalproef label:has(:checked){outline:2px solid #075780}
 #betaalproef input{width:18px;height:18px;padding:0;margin:0;accent-color:#075780}
+
+/* Lange samengestelde woorden in vertalingen op smalle schermen */
+@media screen and (max-width:960px){
+  .av-doc{grid-template-columns:minmax(0,1fr)}
+  .av-doc>*, .card-body, .card-links>a, main :is(h1,h2,h3,h4,p,li,dt,dd,summary,.btn),footer{min-width:0;overflow-wrap:anywhere}
+  .card-links{flex-wrap:wrap}
+  .card-links a, main .btn{white-space:normal}
+}

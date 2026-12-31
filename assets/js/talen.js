@@ -6,6 +6,38 @@ const names = 'Nederlands|Français|English|Deutsch|Español|中文|العربي
 const headline = 'Pallets en kisten op maat, vanaf 1 stuk.';
 const dictionary = new Map();
 const rows = `
+Voor zagerijen|Pour les scieries|For sawmills|Für Sägewerke|Para aserraderos|致锯木厂|لمناشر الخشب|For sagbruk|Sahoille
+’t Palletje · Startpagina|’t Palletje · Accueil|’t Palletje · Home|’t Palletje · Startseite|’t Palletje · Inicio|’t Palletje · 首页|’t Palletje · الرئيسية|’t Palletje · Til forsiden|’t Palletje · Etusivulle
+Wij maken houten pallets, kisten en transportverpakkingen op maat in Wingene, België. Laat ons weten welk gezaagd hout u kunt leveren.|À Wingene, en Belgique, nous fabriquons des palettes, caisses et emballages de transport en bois sur mesure. Dites-nous quels sciages vous pouvez fournir.|We make custom wooden pallets, cases and transport packaging in Wingene, Belgium. Tell us which sawn timber you can supply.|Wir fertigen Holzpaletten, Kisten und Transportverpackungen nach Maß in Wingene, Belgien. Welches Schnittholz können Sie liefern?|Fabricamos palés, cajas y embalajes de madera a medida en Wingene, Bélgica. Indíquenos qué madera aserrada puede suministrar.|我们在比利时温赫讷定制木托盘、木箱和运输包装。请告知您能供应哪些锯材。|نصنع منصات وصناديق وعبوات نقل خشبية حسب الطلب في وينغنه ببلجيكا. أخبرنا بما يمكنكم توريده من الأخشاب المنشورة.|Vi lager paller, kasser og transportemballasje i tre på mål i Wingene i Belgia. Vi tar gjerne imot informasjon om trelast dere kan levere.|Valmistamme mittatilaustyönä kuormalavoja, puulaatikoita ja kuljetuspakkauksia Wingenessä Belgiassa. Kuulemme mielellämme, millaista sahatavaraa voitte toimittaa.
+Wat moet er in uw voorstel staan?|Que doit contenir votre offre ?|What should your quote include?|Was sollte Ihr Angebot enthalten?|¿Qué debe incluir su oferta?|报价应包含哪些内容？|ماذا يجب أن يتضمن عرضكم؟|Hva bør tilbudet inneholde?|Mitä tietoja tarjoukseen tarvitaan?
+Houtsoort, kwaliteit en eventuele behandeling|Essence, qualité et traitement éventuel|Timber species, grade and any treatment|Holzart, Güteklasse und ggf. Behandlung|Especie de madera, calidad y tratamiento si procede|树种、等级和处理方式|نوع الخشب ودرجته وأي معالجة|Treslag, kvalitet og eventuell behandling|Puulaji, laatuluokka ja mahdollinen käsittely
+Dikte, breedte en lengte in millimeter|Épaisseur, largeur et longueur en millimètres|Thickness, width and length in millimetres|Dicke, Breite und Länge in Millimetern|Grosor, anchura y longitud en milímetros|厚度、宽度和长度（毫米）|السماكة والعرض والطول بالملليمتر|Tykkelse, bredde og lengde i millimeter|Paksuus, leveys ja pituus millimetreinä
+Beschikbaar volume in m³ en minimale bestelhoeveelheid|Volume disponible en m³ et commande minimale|Available volume in m³ and minimum order|Verfügbare Menge in m³ und Mindestbestellmenge|Volumen disponible en m³ y pedido mínimo|可供数量（立方米）及最小订购量|الحجم المتاح بالمتر المكعب والحد الأدنى للطلب|Tilgjengelig volum i m³ og minste bestillingsmengde|Saatavilla oleva määrä kuutiometreinä ja vähimmäistilaus
+Prijs, munt, levertermijn en vracht naar Wingene, België|Prix, devise, délai et transport vers Wingene en Belgique|Price, currency, lead time and freight to Wingene, Belgium|Preis, Währung, Lieferzeit und Fracht nach Wingene, Belgien|Precio, moneda, plazo y transporte a Wingene, Bélgica|价格、货币、交期及至比利时温赫讷的运费|السعر والعملة ومدة التسليم والشحن إلى وينغنه ببلجيكا|Pris med valuta, leveringstid og frakt til Wingene i Belgia|Hinta, valuutta, toimitusaika ja rahtikulut Belgian Wingeneen
+Mail uw aanbod|Envoyez votre offre par e-mail|Email your quote|Angebot per E-Mail senden|Enviar oferta por correo|发送报价邮件|إرسال العرض بالبريد الإلكتروني|Send tilbud på e-post|Lähetä tarjous sähköpostitse
+Uw aantal|Votre quantité|Your quantity|Ihre Menge|Su cantidad|您的数量|الكمية المطلوبة|Ditt antall|Määräsi
+Volle wagen|Camion complet|Full truck|Voller Lkw|Camión completo|整车|شاحنة كاملة|Full bil|Täysi kuorma
+Laatste rit vol|Dernier camion complet|Last truck full|Letzte Fahrt voll|Último viaje completo|末车满载|الرحلة الأخيرة مكتملة|Siste tur full|Viimeinen kuorma täynnä
+per stuk|par pièce|per unit|pro Stück|por unidad|每件|للقطعة|per stykk|kpl
+ritten|trajets|trips|Fahrten|viajes|趟|رحلات|turer|kuljetusta
+rit|trajet|trip|Fahrt|viaje|趟|رحلة|tur|kuljetus
+plaatsen per laag|places par couche|positions per layer|Plätze je Lage|plazas por capa|每层位置|أماكن في الطبقة|plasser per lag|paikkaa kerroksessa
+fictieve lagen|couches simulées|simulated layers|angenommene Lagen|capas simuladas|模拟层数|طبقات افتراضية|simulerte lag|oletettua kerrosta
+Aanvulling|Complément|Space left|Restkapazität|Capacidad restante|剩余容量|المتبقي|Ledig kapasitet|Vapaa kapasiteetti
+Voorbeeld incl. 21% btw|Exemple TTC (21 %)|Example incl. 21% VAT|Beispiel inkl. 21 % MwSt.|Ejemplo con IVA del 21 %|含21%增值税示例|مثال شامل ضريبة 21٪|Eksempel inkl. 21 % mva.|Esimerkki sis. alv 21 %
+Controleer aantal en maten.|Vérifiez la quantité et les dimensions.|Check quantity and dimensions.|Menge und Maße prüfen.|Compruebe cantidad y medidas.|请检查数量和尺寸。|تحقق من الكمية والأبعاد.|Kontroller antall og mål.|Tarkista määrä ja mitat.
+Deze maat vraagt een apart laadplan. Vraag een offerte.|Un plan de chargement spécifique est nécessaire. Demandez un devis.|A special loading plan is needed. Request a quote.|Eigener Ladeplan nötig. Bitte Angebot anfordern.|Se necesita un plan de carga específico. Solicite presupuesto.|需单独制定装载方案，请询价。|يلزم تخطيط خاص للتحميل. اطلب عرض سعر.|Krever egen lasteplan. Be om tilbud.|Tarvitaan erillinen lastaussuunnitelma. Pyydä tarjous.
+Zoekresultaten|Résultats de recherche|Search results|Suchergebnisse|Resultados de búsqueda|搜索结果|نتائج البحث|Søkeresultater|Hakutulokset
+antwoorden gevonden|réponses trouvées|answers found|Antworten gefunden|respuestas encontradas|条结果|إجابات|svar funnet|vastausta löytyi
+vragen over dit thema.|questions sur ce thème.|questions on this topic.|Fragen zu diesem Thema.|preguntas sobre este tema.|个相关问题|أسئلة حول هذا الموضوع|spørsmål om dette emnet.|kysymystä aiheesta.
+Niets gevonden. Probeer bijvoorbeeld kist, ISPM, glas of levertermijn.|Aucun résultat. Essayez caisse, ISPM ou verre.|No results. Try case, ISPM or glass.|Keine Treffer. Versuchen Sie Kiste, ISPM oder Glas.|Sin resultados. Pruebe caja, ISPM o vidrio.|未找到结果，请尝试木箱、ISPM 或玻璃。|لا نتائج. جرّب صندوق أو زجاج أو ISPM.|Ingen treff. Prøv kasse, ISPM eller glass.|Ei tuloksia. Kokeile laatikko, ISPM tai lasi.
+Demo · geen betaling|Démo · aucun paiement|Demo · no payment|Demo · keine Zahlung|Demo · sin pago|演示 · 不会付款|عرض تجريبي · بدون دفع|Demo · ingen betaling|Demo · ei maksua
+Voeg uw bestanden toe en verstuur de e-mail zelf.|Ajoutez vos fichiers et envoyez vous-même le courriel.|Attach your files and send the email yourself.|Dateien anhängen und E-Mail selbst senden.|Adjunte los archivos y envíe el correo.|请附上文件并自行发送邮件。|أرفق ملفاتك وأرسل البريد بنفسك.|Legg ved filene og send e-posten selv.|Liitä tiedostot ja lähetä sähköposti itse.
+Gaat er niets open?|Rien ne s’ouvre ?|Nothing opens?|Nichts öffnet sich?|¿No se abre nada?|没有打开？|لم تفتح نافذة؟|Åpnes ingenting?|Eikö mitään avaudu?
+Afhalen · geen vervoer inbegrepen|Enlèvement · hors transport|Pickup · transport excluded|Abholung · ohne Transport|Recogida · sin transporte|自提 · 不含运费|استلام ذاتي دون نقل|Henting uten frakt|Nouto ilman kuljetusta
+U kunt sitegegevens verwijderen via de privacyinstellingen van uw browser. Uw keuzes kunnen dan verloren gaan. Vragen? Mail naar info@palletje.be.|Vous pouvez supprimer les données du site dans les paramètres de confidentialité du navigateur. Vos préférences peuvent alors disparaître. Questions ? info@palletje.be.|You can delete site data in your browser’s privacy settings. This may erase your preferences. Questions? info@palletje.be.|Sie können Websitedaten im Datenschutzmenü Ihres Browsers löschen. Dabei können Ihre Einstellungen verloren gehen. Fragen? info@palletje.be.|Puede borrar los datos del sitio en la configuración de privacidad del navegador. Podría perder sus preferencias. ¿Dudas? info@palletje.be.|可在浏览器隐私设置中删除网站数据。您的偏好设置可能会丢失。如有疑问，请联系 info@palletje.be。|يمكن حذف بيانات الموقع من إعدادات خصوصية المتصفح. قد تفقد تفضيلاتك. للاستفسار info@palletje.be.|Du kan slette nettstedsdata i nettleserens personverninnstillinger. Valgene dine kan gå tapt. Spørsmål? info@palletje.be.|Voit poistaa sivustotiedot selaimen tietosuoja-asetuksista. Valintasi voivat kadota. Kysyttävää? info@palletje.be.
+Mail de orderreferentie en, indien beschikbaar, het factuurnummer naar info@palletje.be. Vermeld welke regel u wilt laten nakijken. Deel geen betaalkaartgegevens.|Envoyez la référence de commande et, si possible, le numéro de facture à info@palletje.be. Précisez la ligne à vérifier. Ne communiquez aucune donnée de carte.|Email the order reference and invoice number if available to info@palletje.be. Specify which line to check. Never share card details.|Senden Sie die Bestellreferenz und ggf. die Rechnungsnummer an info@palletje.be. Geben Sie die zu prüfende Position an. Keine Kartendaten senden.|Envíe la referencia del pedido y, si lo tiene, el número de factura a info@palletje.be. Indique la línea que debemos revisar. No comparta datos de su tarjeta.|请将订单编号和发票号（如有）发送至 info@palletje.be。请注明需核对的项目。请勿提供银行卡信息。|أرسل مرجع الطلب ورقم الفاتورة إن توفر إلى info@palletje.be. حدد البند المراد مراجعته ولا ترسل بيانات البطاقة.|Send ordrereferanse og eventuelt fakturanummer til info@palletje.be. Oppgi linjen som skal sjekkes. Ikke del kortopplysninger.|Lähetä tilausviite ja mahdollinen laskunumero osoitteeseen info@palletje.be. Ilmoita tarkistettava rivi. Älä lähetä korttitietoja.
+Vermeld uw ordernummer en leverplaats in uw bericht aan info@palletje.be. Vraag bevestiging van het geplande levermoment.|Indiquez le numéro de commande et le lieu de livraison à info@palletje.be. Demandez confirmation de l’heure de livraison prévue.|Email your order number and delivery location to info@palletje.be. Ask us to confirm the planned delivery time.|Mailen Sie Bestellnummer und Lieferort an info@palletje.be. Bitten Sie um Bestätigung des Liefertermins.|Escriba a info@palletje.be con su número de pedido y lugar de entrega. Solicite confirmación de la fecha y hora de entrega.|请将订单号和交货地点发送至 info@palletje.be，并要求确认预计交货时间。|أرسل رقم الطلب ومكان التسليم إلى info@palletje.be واطلب تأكيد موعد التسليم.|Send ordrenummer og leveringssted til info@palletje.be. Be om bekreftelse på leveringstidspunkt.|Lähetä tilausnumero ja toimituspaikka osoitteeseen info@palletje.be. Pyydä vahvistus toimitusajasta.
 Pallets en kisten op maat, vanaf 1 stuk.|Palettes et caisses sur mesure, dès 1 pièce.|Custom pallets and cases, from just one unit.|Paletten und Kisten nach Maß, ab 1 Stück.|Palés y cajas a medida, desde 1 unidad.|定制托盘和木箱，1 件起订。|منصات وصناديق خشبية حسب الطلب، بدءًا من قطعة واحدة.|Paller og kasser på mål, fra ett stykk.|Mittatilauslavat ja -laatikot yhdestä kappaleesta alkaen.
 Configureer uw pallet of kist, wij rekenen het voor u uit.|Configurez votre palette ou caisse, nous calculons le prix.|Design your pallet or case and we’ll calculate the price.|Konfigurieren Sie Ihre Palette oder Kiste. Wir berechnen den Preis.|Configure su palé o caja y calcularemos el precio.|配置托盘或木箱，我们为您报价。|حدّد مواصفات المنصة أو الصندوق وسنحسب السعر.|Tilpass pallen eller kassen, så beregner vi prisen.|Määritä lava tai laatikko, niin laskemme hinnan.
 Voor zagerijen|Pour les scieries|For sawmills|Für Sägewerke|Para aserraderos|致锯木厂|لمناشر الخشب|For sagbruk|Sahoille
@@ -161,16 +193,70 @@ for (const line of rows.trim().split('\n')) {
   const values = line.split('|');
   dictionary.set(values[0], values);
 }
+dictionary.set('Voor zagerijen | ’t Palletje', dictionary.get('Voor zagerijen').map(x => x + ' | ’t Palletje'));
 dictionary.set('poten', dictionary.get('Poten'));
 const terms = /per lange zijde|per kopzijde|per zijde|nagels per punt|[a-zA-Z]+/g;
 const original = new WeakMap();
+const attributes = new WeakMap();
+const nativeTitle = document.title;
+const loaded = new Map();
+const version = '20261231e';
+function loadLanguage(code) {
+  if (code === 'nl' || loaded.has(code)) return;
+  const slot = codes.indexOf(code);
+  const request = fetch('/assets/i18n/'+code+'.json?v='+version)
+    .then(res => { if (!res.ok) throw Error(res.status); return res.json(); })
+    .then(entries => {
+      for (const [source, value] of Object.entries(entries)) {
+        if (typeof value !== 'string' || !value.trim()) continue;
+        const row = dictionary.get(source) || [source];
+        row[slot] = value;
+        dictionary.set(source, row);
+      }
+      if (index === slot) {
+        const obs = document.documentElement;
+        obs.dispatchEvent(new Event('translations-ready'));
+      }
+    }).catch(err => {loaded.delete(code); console.warn('Translations',code,err);});
+  loaded.set(code,request);
+}
+function translateAttributes(el) {
+  if(el.closest('#talen,#vraag-mikey,#mikey-chat,[contenteditable]')) return;
+  const saved = attributes.get(el) || {};
+  for (const name of ['title','alt','placeholder','aria-label']) {
+    const current = el.getAttribute(name);
+    if (!current) continue;
+    const prev = saved[name];
+    const raw = prev && current === prev.output ? prev.raw : current;
+    const output = tr(raw);
+    if (output !== current) el.setAttribute(name,output);
+    saved[name]={raw,output};
+  }
+  attributes.set(el,saved);
+}
 const $ = s => document.querySelector(s);
 let index;
 const tr = key => dictionary.get(key)?.[index] ?? key;
 
+function liveText(s) {
+  let m;
+  if ((m=s.match(/^(\d+) stuks(?: · (.+))?$/))) return m[1]+' '+tr('stuks')+(m[2]?' · '+tr(m[2]):'');
+  if ((m=s.match(/^(.+) per stuk$/))) return m[1]+' '+tr('per stuk');
+  if ((m=s.match(/^(\d+) (rit|ritten) · (.+)$/))) return m[1]+' '+tr(m[2])+' · '+m[3];
+  if ((m=s.match(/^Voorbeeld voor (\d+) × (\d+) mm · (\d+) plaatsen per laag × 18 fictieve lagen = (\d+) per rit\. (?:Nog (\d+) stuks.*|De laatste rit.*)$/)))
+    return m[1]+' × '+m[2]+' mm · '+m[3]+' '+tr('plaatsen per laag')+' × 18 '+tr('fictieve lagen')+' = '+m[4]+' / '+tr('rit')+'. '+tr('Aanvulling')+' +'+(m[5]||0);
+  if (s.startsWith('Voorbeeld incl. 21% btw · ')) return tr('Voorbeeld incl. 21% btw')+' · '+s.split(' · ')[1];
+  if ((m=s.match(/^Voorbeeld · (.+?) · (.+?) incl\. btw\./))) return tr('Demo · geen betaling')+' · '+tr(m[1])+' · '+tr('Voorbeeld incl. 21% btw')+' · '+m[2];
+  if ((m=s.match(/^(\d+) (antwoord gevonden|antwoorden gevonden|vragen over dit thema\.)$/))) return m[1]+' '+tr(m[2]==='antwoord gevonden'?'antwoorden gevonden':m[2]);
+  if (s.startsWith('Uw aanvraag staat klaar in uw e-mailprogramma.')) return tr('Voeg uw bestanden toe en verstuur de e-mail zelf.')+' '+tr('Gaat er niets open?')+' info@palletje.be · +32 499 19 68 02';
+  return null;
+}
+window.palletText = tr;
 function translated(s, el) {
   if (s === 'Wij bouwen uw oplossing.' && el.matches('.hero h1')) s = headline;
   if (!index) return s;
+  const live=liveText(s);
+  if(live)return live;
   if (dictionary.has(s)) return tr(s);
   if (el.id === 'gapNote' && !el.classList.contains('fout'))
     return s.replace(/Binnenmaat|buitenmaat|staanders en deksel inbegrepen|latten|Werkelijke tussenafstand|lattype/g,
@@ -187,7 +273,7 @@ function translated(s, el) {
 function renderText(node) {
   const el = node.parentElement;
   // De verborgen bron wordt door app.js als invoer voor de offerte gelezen.
-  if (!el || el.closest('script,style,textarea,pre,code,#cncBlok,#samenvattingBlok[hidden],.offerteregel-opmerking,#talen,[contenteditable]')) return;
+  if (!el || el.closest('script,style,textarea,pre,code,#cncBlok,#samenvattingBlok[hidden],.offerteregel-opmerking,#talen,#vraag-mikey,#mikey-chat,[contenteditable]')) return;
   const prev = original.get(node);
   const raw = prev && node.data === prev.output ? prev.raw : node.data;
   const key = raw.trim();
@@ -206,6 +292,8 @@ function localized(url, code) {
 function render(root) {
   if (root.nodeType === 3) return renderText(root);
   if (root.nodeType !== 1) return;
+  translateAttributes(root);
+  root.querySelectorAll('[title],[alt],[placeholder],[aria-label]').forEach(translateAttributes);
   const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) renderText(walk.currentNode);
   const update = a => {
@@ -248,17 +336,32 @@ html[dir=rtl] :is(input[type=number],input[type=email],a[href^="tel:"],.offerter
   const observer = new MutationObserver(records => {
     observer.disconnect();
     for (const r of records) {
-      if (r.type === 'characterData') renderText(r.target);
+      if (r.type === 'attributes') translateAttributes(r.target);
+      else if (r.type === 'characterData') renderText(r.target);
       else for (const n of r.addedNodes) if (n.isConnected) render(n);
     }
     observe();
   });
-  const observe = () => observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+  const observe = () => observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributeFilter:['alt','title','placeholder','aria-label']});
+  function refresh() {
+    observer.disconnect();
+    document.title = tr(nativeTitle);
+    render(document.body);
+    observe();
+  }
+  document.documentElement.addEventListener('translations-ready',refresh);
   function apply() {
     observer.disconnect();
     const code = new URL(location.href).searchParams.get('lang')?.toLowerCase() || ({'/nb/':'nb','/fi/':'fi'})[location.pathname];
     index = Math.max(0,codes.indexOf(code));
+    loadLanguage(codes[index]);
+    document.title = tr(nativeTitle);
     document.documentElement.lang = codes[index];
+    delete document.documentElement.dataset.translated;
+    const active = codes[index];
+    if (loaded.has(active)) loaded.get(active).then(() => {
+      if (codes[index] === active && loaded.has(active)) document.documentElement.dataset.translated = active;
+    });
     document.documentElement.dir = codes[index] === 'ar' ? 'rtl' : 'ltr';
     nav.setAttribute('aria-label',tr('Taal'));
     nav.replaceChildren(...codes.map((lang,i) => {
