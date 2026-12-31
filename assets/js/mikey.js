@@ -12,8 +12,8 @@ const shop={
 };
 const data={
  "nl": [
-  "Vraag het Mikey Marnix",
-  "Chat met Mikey",
+  "Vraag het Mickey Marnix",
+  "Chat met Mickey",
   "Digitale assistent van 't Palletje",
   "Sluiten",
   "Gesprek",
@@ -21,7 +21,7 @@ const data={
   "Stel uw vraag…",
   "Vraag",
   "Lokale proef · Deel geen privégegevens. Sluiten wist het gesprek.",
-  "Dag, ik ben Mikey. Ik help u kiezen tussen pallets, kisten en kratten. Waarmee kan ik u helpen?",
+  "Dag, ik ben Mickey. Ik help u kiezen tussen pallets, kisten en kratten. Waarmee kan ik u helpen?",
   "Offerte",
   "Pallet of kist?",
   "Maten",
@@ -54,8 +54,8 @@ const data={
   "Schets"
  ],
  "es": [
-  "Pregunta a Mikey Marnix",
-  "Chat con Mikey",
+  "Pregunta a Mickey Marnix",
+  "Chat con Mickey",
   "Asistente virtual de 't Palletje",
   "Cerrar",
   "Conversación",
@@ -63,7 +63,7 @@ const data={
   "Escribe tu pregunta…",
   "Enviar",
   "Prueba local · No compartas datos privados. Al cerrar se borra el chat.",
-  "Hola, soy Mikey. Te ayudo a elegir entre palés, cajas y jaulas de madera. ¿Qué necesitas?",
+  "Hola, soy Mickey. Te ayudo a elegir entre palés, cajas y jaulas de madera. ¿Qué necesitas?",
   "Presupuesto",
   "¿Palé o caja?",
   "Medidas",
@@ -96,8 +96,8 @@ const data={
   "Esquema"
  ],
  "zh": [
-  "问问 Mikey Marnix",
-  "与 Mikey 聊天",
+  "问问 Mickey Marnix",
+  "与 Mickey 聊天",
   "'t Palletje 智能助手",
   "关闭",
   "对话",
@@ -105,7 +105,7 @@ const data={
   "请输入您的问题…",
   "发送",
   "本地试用 · 请勿提供隐私或机密信息。关闭后对话将被清除。",
-  "您好，我是 Mikey。我可以帮您选择托盘、封闭式木箱或木条箱。您需要什么帮助？",
+  "您好，我是 Mickey。我可以帮您选择托盘、封闭式木箱或木条箱。您需要什么帮助？",
   "询价",
   "托盘还是木箱？",
   "尺寸",
@@ -138,8 +138,8 @@ const data={
   "示意图"
  ],
  "en": [
-  "Ask Mikey Marnix",
-  "Chat with Mikey",
+  "Ask Mickey Marnix",
+  "Chat with Mickey",
   "Digital assistant at 't Palletje",
   "Close",
   "Conversation",
@@ -147,7 +147,7 @@ const data={
   "Ask a question…",
   "Send",
   "Local demo · Keep private information out of chat. Closing clears the chat.",
-  "Hi, I’m Mikey. I can help you choose between pallets, cases and crates. What do you need?",
+  "Hi, I’m Mickey. I can help you choose between pallets, cases and crates. What do you need?",
   "Quote",
   "Pallet or case?",
   "Dimensions",
@@ -180,8 +180,8 @@ const data={
   "Illustration"
  ],
  "fr": [
-  "Demander à Mikey Marnix",
-  "Discuter avec Mikey",
+  "Demander à Mickey Marnix",
+  "Discuter avec Mickey",
   "Assistant virtuel de 't Palletje",
   "Fermer",
   "Conversation",
@@ -189,7 +189,7 @@ const data={
   "Posez votre question…",
   "Envoyer",
   "Essai local · Ne partagez rien de confidentiel. La fermeture efface la conversation.",
-  "Bonjour, je suis Mikey. Je vous aide à choisir entre palettes, caisses et caisses à claire-voie. Que cherchez-vous ?",
+  "Bonjour, je suis Mickey. Je vous aide à choisir entre palettes, caisses et caisses à claire-voie. Que cherchez-vous ?",
   "Devis",
   "Palette ou caisse ?",
   "Dimensions",
@@ -222,8 +222,8 @@ const data={
   "Illustration"
  ],
  "de": [
-  "Mikey Marnix fragen",
-  "Chat mit Mikey",
+  "Mickey Marnix fragen",
+  "Chat mit Mickey",
   "Digitaler Assistent von 't Palletje",
   "Schließen",
   "Gespräch",
@@ -231,7 +231,7 @@ const data={
   "Ihre Frage…",
   "Senden",
   "Lokaler Test · Keine vertraulichen Daten eingeben. Beim Schließen wird der Chat gelöscht.",
-  "Hallo, ich bin Mikey. Ich helfe Ihnen bei der Wahl zwischen Paletten, Kisten und Verschlägen. Was brauchen Sie?",
+  "Hallo, ich bin Mickey. Ich helfe Ihnen bei der Wahl zwischen Paletten, Kisten und Verschlägen. Was brauchen Sie?",
   "Angebot",
   "Palette oder Kiste?",
   "Maße",
@@ -306,8 +306,8 @@ const data={
   "رسم توضيحي"
  ],
  "nb": [
-  "Spør Mikey Marnix",
-  "Chat med Mikey",
+  "Spør Mickey Marnix",
+  "Chat med Mickey",
   "Digital assistent hos 't Palletje",
   "Lukk",
   "Samtale",
@@ -315,7 +315,7 @@ const data={
   "Still et spørsmål…",
   "Send",
   "Lokal test · Ikke del fortrolige opplysninger. Samtalen slettes når du lukker vinduet.",
-  "Hei, jeg er Mikey. Jeg hjelper deg å velge mellom paller, kasser og sprinkelkasser. Hva trenger du?",
+  "Hei, jeg er Mickey. Jeg hjelper deg å velge mellom paller, kasser og sprinkelkasser. Hva trenger du?",
   "Tilbud",
   "Pall eller kasse?",
   "Mål",
@@ -348,8 +348,8 @@ const data={
   "Skisse"
  ],
  "fi": [
-  "Kysy Mikey Marnixilta",
-  "Keskustele Mikeyn kanssa",
+  "Kysy Mickey Marnixilta",
+  "Keskustele Mickeyn kanssa",
   "'t Palletjen digitaalinen avustaja",
   "Sulje",
   "Keskustelu",
@@ -357,7 +357,7 @@ const data={
   "Kirjoita kysymyksesi…",
   "Lähetä",
   "Paikallinen kokeilu · Älä jaa luottamuksellisia tietoja. Keskustelu poistuu, kun suljet ikkunan.",
-  "Hei, olen Mikey. Autan valitsemaan kuormalavan, umpinaisen laatikon tai häkin. Mitä tarvitset?",
+  "Hei, olen Mickey. Autan valitsemaan kuormalavan, umpinaisen laatikon tai häkin. Mitä tarvitset?",
   "Tarjous",
   "Lava vai laatikko?",
   "Mitat",
@@ -614,11 +614,11 @@ function chat(data,lang,labels,names,initial,shop) {
 const b=document.createElement('button'),d=document.createElement('dialog');
 b.id='vraag-mikey';b.type='button';b.setAttribute('aria-haspopup','dialog');
 b.innerHTML='<img alt="" src="/mikey/logo.png"><span></span>';
-d.id='mikey-chat';d.ariaLabel='Mikey Marnix';
+d.id='mikey-chat';d.ariaLabel='Mickey Marnix';
 const style=document.createElement('style');
 style.textContent=`
 #vraag-mikey{position:fixed;inset:auto max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;z-index:500;display:flex;flex-direction:column;align-items:center;gap:3px;max-width:145px;background:transparent;border:0;box-shadow:none;padding:0;cursor:pointer;color:white;font:bold 16px/1.15 Arial,sans-serif;text-align:center;text-shadow:0 1px 3px #001422,0 0 5px #001422;-webkit-text-stroke:3px #082a45;paint-order:stroke fill}
-#vraag-mikey img{width:94px;height:94px;margin:0 auto -12px;clip-path:polygon(39% 20%,40% 14%,46% 11%,52% 10.6%,57% 13%,62% 19%,62% 22%,58% 23%,62% 29%,61% 35%,60% 37%,65% 30%,64% 25%,68% 23%,69% 19%,74% 17%,79% 21%,80% 28%,75% 34%,76% 38%,73% 44%,69% 49%,65% 51%,64% 60%,64% 66%,67% 73%,70% 76%,72% 81%,65% 83%,51% 80%,50% 75%,48% 81%,36% 83%,28% 81%,29% 76%,33% 73%,36% 64%,34% 50%,29% 48%,26% 43%,24% 35%,20% 30%,19% 23%,23% 19%,29% 17%,31% 21%,35% 22%,38% 30%,40% 31%,39% 27%,41% 23%)}
+#vraag-mikey img{width:94px;height:94px;margin:0 auto -12px;clip-path:polygon(39.17% 20.56%,40.00% 16.94%,42.50% 14.72%,46.94% 12.22%,49.72% 11.39%,51.94% 11.67%,56.67% 14.17%,59.44% 16.94%,61.11% 19.44%,61.11% 21.11%,57.50% 21.94%,59.72% 26.67%,60.28% 30.83%,58.61% 33.89%,58.06% 36.39%,60.00% 36.67%,61.94% 33.89%,64.44% 30.28%,64.17% 28.33%,64.44% 25.28%,66.39% 23.61%,68.06% 23.33%,68.61% 21.67%,67.78% 20.28%,69.17% 18.61%,71.67% 18.06%,75.00% 19.44%,77.50% 21.67%,79.17% 25.28%,78.89% 27.50%,77.22% 29.72%,75.28% 31.11%,74.72% 33.61%,75.28% 36.67%,73.89% 41.11%,71.67% 45.83%,68.61% 48.33%,65.83% 48.61%,64.44% 47.78%,63.89% 53.61%,62.50% 56.11%,62.50% 61.11%,63.33% 66.39%,65.83% 71.67%,65.28% 73.61%,68.33% 75.83%,70.00% 78.61%,69.72% 79.72%,68.06% 80.56%,61.67% 81.39%,57.50% 80.56%,51.67% 80.00%,50.56% 78.33%,49.72% 73.89%,47.50% 73.89%,47.50% 79.17%,42.50% 80.28%,40.56% 81.39%,32.78% 81.39%,29.44% 80.56%,28.89% 79.17%,30.56% 76.39%,34.44% 73.61%,36.94% 64.44%,36.94% 59.44%,36.11% 52.22%,36.11% 47.50%,34.17% 48.61%,31.39% 48.33%,29.17% 47.22%,27.50% 44.72%,26.11% 40.00%,25.56% 35.56%,25.83% 32.78%,25.00% 30.83%,23.06% 29.72%,21.39% 27.50%,20.56% 24.72%,21.67% 22.78%,25.00% 21.11%,28.61% 20.56%,31.11% 21.67%,31.94% 23.89%,33.89% 24.44%,35.00% 26.39%,35.83% 30.00%,37.78% 31.67%,39.44% 33.89%,40.83% 32.78%,40.00% 29.44%,40.00% 26.67%,41.11% 24.44%,43.06% 22.50%,40.56% 21.94%)}
 #vraag-mikey:hover img{transform:translateY(-3px)}#mikey-chat{position:fixed;margin:auto 10px 10px auto;width:min(440px,calc(100vw - 20px));height:min(740px,94dvh);max-width:100%;max-height:100%;border:0;border-radius:16px;padding:0;overflow:hidden}#mikey-chat::backdrop{background:#082a4577}
 @media(max-width:600px){#vraag-mikey{font-size:13px;max-width:106px}#vraag-mikey img{width:78px;height:78px}}
 @media print{#vraag-mikey,#mikey-chat{display:none!important}}`;
@@ -635,15 +635,15 @@ b.onclick=()=>openChat(null);
 function openChat(initial){
  f=document.createElement('iframe');f.title=data[current()][1];f.sandbox='allow-scripts';
  f.style='display:block;width:100%;height:100%;border:0';
- f.srcdoc=`<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' ${location.origin}/configurator/; form-action 'none'; base-uri 'none'"><title>Mikey Marnix | 't Palletje</title>
+ f.srcdoc=`<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' ${location.origin}/configurator/; form-action 'none'; base-uri 'none'"><title>Mickey Marnix | 't Palletje</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eaf4f9;color:#082a45;font:16px/1.48 Arial,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none}button:focus-visible,input:focus-visible{outline:3px solid #bf8b54;outline-offset:2px}
 main{width:min(480px,100%);height:min(740px,100dvh);margin:auto;display:flex;flex-direction:column;background:white;box-shadow:0 12px 50px #082a451c;overflow:hidden}header{display:flex;align-items:center;padding:16px;gap:12px;background:#082a45;color:white}header img{width:64px}b{font-size:21px}small{display:block;font-size:13px}header button{margin-inline-start:auto;font-size:14px;text-decoration:underline;min-height:44px}
 #log{padding:18px;flex:1;overflow:auto}p{padding:13px 15px;border-radius:16px 16px 16px 0;background:#eaf4f9;margin:0 12% 14px 0;white-space:pre-wrap;overflow-wrap:anywhere}p.user{background:#0b5f92;color:white;margin:0 0 14px auto;width:fit-content;max-width:85%;border-radius:16px 16px 0}
 nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px}nav button{padding:7px 12px;border:1px solid #9ebccc;border-radius:22px;font-size:14px;min-height:42px}nav button:hover{background:#eaf4f9}footer{padding:12px 16px;border-top:1px solid #dbe4e9}#vraag{display:flex;gap:6px}input{min-width:0;flex:1;border:1px solid #9ebccc;padding:10px;border-radius:9px}#vraag button{background:#0b5f92;color:white;font-weight:bold;border-radius:9px;padding:10px}footer small{margin-top:9px;color:#42586a}#open{position:fixed;bottom:16px;right:16px;background:white;padding:10px;border-radius:40px;font-weight:bold}#open img{vertical-align:middle;width:54px}[hidden]{display:none}@media(min-height:800px){main{margin:3vh auto;border-radius:20px}}@media(max-height:540px){nav{display:none}header{padding:6px}header img{width:38px}}
 
-#log{position:relative;padding:12px;min-height:0}section{border:1px solid #bdd1dd;border-radius:14px;padding:12px;margin-bottom:12px}canvas{display:block;width:100%;height:auto;aspect-ratio:900/570;background:#f3f8fb;touch-action:pan-y;cursor:grab;border-radius:10px;margin:8px 0}strong.demo{display:block;color:#89430d;margin:8px 0}.variants,.sizes{display:flex;gap:6px}.variants button{border:1px solid #9ebccc;border-radius:10px;font-size:14px;white-space:pre-line;flex:1;padding:8px 3px}.variants button[aria-pressed=true]{background:#082a45;color:white}section small{margin-top:5px}.forward{background:#0b5f92;color:white;border-radius:8px;font-weight:bold;padding:10px;width:100%;margin-top:5px}summary{cursor:pointer;font-weight:bold;padding:10px 0}label{display:block;min-width:0;font-size:13px}section input,textarea{width:100%;font:inherit;margin:4px 0}textarea{resize:vertical}header{padding:9px}header img{width:53px;clip-path:polygon(39% 20%,40% 14%,46% 11%,52% 10.6%,57% 13%,62% 19%,62% 22%,58% 23%,62% 29%,61% 35%,60% 37%,65% 30%,64% 25%,68% 23%,69% 19%,74% 17%,79% 21%,80% 28%,75% 34%,76% 38%,73% 44%,69% 49%,65% 51%,64% 60%,64% 66%,67% 73%,70% 76%,72% 81%,65% 83%,51% 80%,50% 75%,48% 81%,36% 83%,28% 81%,29% 76%,33% 73%,36% 64%,34% 50%,29% 48%,26% 43%,24% 35%,20% 30%,19% 23%,23% 19%,29% 17%,31% 21%,35% 22%,38% 30%,40% 31%,39% 27%,41% 23%)}nav{flex-wrap:nowrap;overflow-x:auto}nav button:first-child{background:#eaf4f9}nav button{white-space:nowrap}footer{padding:8px}main{height:100dvh!important;margin:0!important}bdi{unicode-bidi:isolate}
-.rack{display:grid;gap:6px;margin:8px 0}.rack button{padding:9px;text-align:start;border:1px solid #bdd1dd;border-radius:8px}.rack button[aria-pressed=true]{background:#102e48;color:white}nav{flex-wrap:wrap;max-height:100px;overflow:auto}nav button{white-space:normal;overflow-wrap:anywhere;min-height:32px;font-size:13px;padding:4px 8px}section{overflow-wrap:anywhere}.variants button{min-width:0}#log{overflow-x:hidden}</style><main><header><img src="/mikey/logo.png" alt=""><div><b>Mikey Marnix</b><small></small></div><button id="close"></button></header>
+#log{position:relative;padding:12px;min-height:0}section{border:1px solid #bdd1dd;border-radius:14px;padding:12px;margin-bottom:12px}canvas{display:block;width:100%;height:auto;aspect-ratio:900/570;background:#f3f8fb;touch-action:pan-y;cursor:grab;border-radius:10px;margin:8px 0}strong.demo{display:block;color:#89430d;margin:8px 0}.variants,.sizes{display:flex;gap:6px}.variants button{border:1px solid #9ebccc;border-radius:10px;font-size:14px;white-space:pre-line;flex:1;padding:8px 3px}.variants button[aria-pressed=true]{background:#082a45;color:white}section small{margin-top:5px}.forward{background:#0b5f92;color:white;border-radius:8px;font-weight:bold;padding:10px;width:100%;margin-top:5px}summary{cursor:pointer;font-weight:bold;padding:10px 0}label{display:block;min-width:0;font-size:13px}section input,textarea{width:100%;font:inherit;margin:4px 0}textarea{resize:vertical}header{padding:9px}header img{width:53px;clip-path:polygon(39.17% 20.56%,40.00% 16.94%,42.50% 14.72%,46.94% 12.22%,49.72% 11.39%,51.94% 11.67%,56.67% 14.17%,59.44% 16.94%,61.11% 19.44%,61.11% 21.11%,57.50% 21.94%,59.72% 26.67%,60.28% 30.83%,58.61% 33.89%,58.06% 36.39%,60.00% 36.67%,61.94% 33.89%,64.44% 30.28%,64.17% 28.33%,64.44% 25.28%,66.39% 23.61%,68.06% 23.33%,68.61% 21.67%,67.78% 20.28%,69.17% 18.61%,71.67% 18.06%,75.00% 19.44%,77.50% 21.67%,79.17% 25.28%,78.89% 27.50%,77.22% 29.72%,75.28% 31.11%,74.72% 33.61%,75.28% 36.67%,73.89% 41.11%,71.67% 45.83%,68.61% 48.33%,65.83% 48.61%,64.44% 47.78%,63.89% 53.61%,62.50% 56.11%,62.50% 61.11%,63.33% 66.39%,65.83% 71.67%,65.28% 73.61%,68.33% 75.83%,70.00% 78.61%,69.72% 79.72%,68.06% 80.56%,61.67% 81.39%,57.50% 80.56%,51.67% 80.00%,50.56% 78.33%,49.72% 73.89%,47.50% 73.89%,47.50% 79.17%,42.50% 80.28%,40.56% 81.39%,32.78% 81.39%,29.44% 80.56%,28.89% 79.17%,30.56% 76.39%,34.44% 73.61%,36.94% 64.44%,36.94% 59.44%,36.11% 52.22%,36.11% 47.50%,34.17% 48.61%,31.39% 48.33%,29.17% 47.22%,27.50% 44.72%,26.11% 40.00%,25.56% 35.56%,25.83% 32.78%,25.00% 30.83%,23.06% 29.72%,21.39% 27.50%,20.56% 24.72%,21.67% 22.78%,25.00% 21.11%,28.61% 20.56%,31.11% 21.67%,31.94% 23.89%,33.89% 24.44%,35.00% 26.39%,35.83% 30.00%,37.78% 31.67%,39.44% 33.89%,40.83% 32.78%,40.00% 29.44%,40.00% 26.67%,41.11% 24.44%,43.06% 22.50%,40.56% 21.94%)}nav{flex-wrap:nowrap;overflow-x:auto}nav button:first-child{background:#eaf4f9}nav button{white-space:nowrap}footer{padding:8px}main{height:100dvh!important;margin:0!important}bdi{unicode-bidi:isolate}
+.rack{display:grid;gap:6px;margin:8px 0}.rack button{padding:9px;text-align:start;border:1px solid #bdd1dd;border-radius:8px}.rack button[aria-pressed=true]{background:#102e48;color:white}nav{flex-wrap:wrap;max-height:100px;overflow:auto}nav button{white-space:normal;overflow-wrap:anywhere;min-height:32px;font-size:13px;padding:4px 8px}section{overflow-wrap:anywhere}.variants button{min-width:0}#log{overflow-x:hidden}</style><main><header><img src="/mikey/logo.png" alt=""><div><b>Mickey Marnix</b><small></small></div><button id="close"></button></header>
 <div id="log" role="log" aria-live="polite"></div><nav></nav><footer><div id="vraag"><input disabled placeholder="…" maxlength="300" autocomplete="off" required><button disabled>…</button></div><small></small></footer></main><script src="/configurator/three.min.js?v=20261223a"></script><script src="/configurator/engine.js?v=20261231j"></script><script>(${chat.toString()})(${JSON.stringify(data)},${JSON.stringify(current())},${JSON.stringify(labels)},${names.toString()},${JSON.stringify(initial)},${JSON.stringify(shop)})</script></html>`;
  d.replaceChildren(f);d.showModal();f.focus();
 };

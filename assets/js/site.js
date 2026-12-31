@@ -75,18 +75,8 @@
     if (localStorage.getItem('logo') === 'verf') document.documentElement.dataset.logo = 'verf';
   } catch (e) { /* geen opslag: dan de strakke versie */ }
 
-  /* ====== 1c. kopbalk krimpt bij het scrollen ======
-     De hele kopbalk schuift mee (Durieu: "niet enkel producten en realisaties,
-     ook werkwijze, over ons"). Bovenaan krijgt hij lucht; zodra de bezoeker
-     scrolt, wordt hij smaller, zodat hij niet de helft van het scherm opeist.
-     De hoogte zelf staat in de CSS (--kop), hier zetten we enkel de klasse. */
-  {
-    const html = document.documentElement;
-    const meet = () => html.classList.toggle('kop-klein', window.scrollY > 24);
-    window.addEventListener('scroll', meet, { passive: true });
-    meet();
-  }
-
+  /* ====== 1c. vaste kopbalk ======
+     Vaste kophoogte voorkomt dat scrollverankering de balk laat verspringen. */
   /* De menubalk klapt in tot een burgermenu onder deze breedte. Zelfde waarde
      als in site.css (blok "Kopbalk, okt 2026"). */
   const BREED = window.matchMedia('(min-width: 1241px)');

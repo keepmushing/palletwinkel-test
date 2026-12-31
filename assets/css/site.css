@@ -1231,18 +1231,18 @@ body[data-pagina="home"] .final{background:#fff;border:1px solid var(--theme-bor
    Onder 1241 px klapt het menu in tot een burgermenu: zelfde grens als BREED
    in site.js. Gemeten: de volle balk heeft ±1300 px nodig met de belknop,
    ±1190 px zonder; tussen 1241 en 1365 px valt de belknop dus weg. */
-:root{--kop:96px;--wm-h:32px}
+:root{--kop:68px;--wm-h:26px}
 html.kop-klein{--kop:68px;--wm-h:26px}
 html{scroll-padding-top:calc(var(--kop) + 16px)}
 header .wrap{width:min(calc(100% - 48px),1320px)}
-.nav{height:var(--kop);display:flex;align-items:center;gap:32px;transition:height .25s ease}
+.nav{height:var(--kop);display:flex;align-items:center;gap:32px;transition:none}
 .brand{flex:none;font-size:0;gap:0;min-height:44px;justify-self:auto}
 
 /* Woordmerk: het stencilmerk van de configurator, als SVG-masker, zodat het
    elke kleur kan aannemen. ?logo=verf zet de versie met verfresten aan. */
 .woordmerk,.brand .woordmerk{display:block;flex:none;height:var(--wm-h);aspect-ratio:636/106;background:currentColor;
   -webkit-mask:url('/assets/img/woordmerk.svg') center/contain no-repeat;mask:url('/assets/img/woordmerk.svg') center/contain no-repeat;
-  transition:height .25s ease,margin .25s ease}
+  transition:none,margin .25s ease}
 header .brand .woordmerk{color:var(--navy)}
 footer .brand{--wm-h:30px}
 footer .brand .woordmerk{color:#fff}
@@ -1361,3 +1361,7 @@ html[dir=rtl] .skip:not(:focus){left:auto;right:-9999px}
   .card-links{flex-wrap:wrap}
   .card-links a, main .btn{white-space:normal}
 }
+
+body[data-pagina=home] .trust{padding-block:26px 22px}
+body[data-pagina=home] #producten{padding-top:34px}
+@media(max-width:640px){body[data-pagina=home] #producten{padding-top:26px}}
