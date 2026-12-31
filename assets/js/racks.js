@@ -48,6 +48,9 @@
  }
  const out=f.querySelector('p'),qty=f.querySelector('input');
  const trip=tripWidget(out);
+ const params=new URLSearchParams(location.search);
+ if(+params.get('model')===i+1&&/^[1-9]\d{0,3}$/.test(params.get('aantal')))qty.value=params.get('aantal');
+ box.dataset.model=i+1;
  out.style.fontWeight='700';out.setAttribute('aria-live','polite');
  function updatePrice(){
   const price=rackEstimate(sel.value.match(/[0-9]+/g).map(Number),+qty.value,lang);
@@ -61,5 +64,15 @@
  f.scrollIntoView({block:'nearest'});
  };
  });
+document.addEventListener('click',e=>{
+ const a=e.target.closest('#talen a'),form=box.querySelector('.rackform');
+ if(!a||!form)return;
+ const url=new URL(a.href);
+ url.searchParams.set('model',box.dataset.model);
+ url.searchParams.set('lengte',form.querySelector('select').value.split(' ')[0]);
+ const qty=form.querySelector('input[type=number]');
+ if(qty.checkValidity())url.searchParams.set('aantal',qty.value);
+ a.href=url.href;
+},true);
 const model=+new URLSearchParams(location.search).get('model');if(model>=1&&model<=3)box.querySelectorAll('button')[model-1]?.click();
 })();

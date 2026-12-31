@@ -433,12 +433,12 @@
     glas: { titel: 'Glasbokken', pagina: '/producten/glasbokken/', fotos: [
       { src: '/assets/img/glasbok-op-maat-glastransport-podium.jpg', bijschrift: 'Glasbok op maat', render: true },
       { src: '/assets/img/glasbok-a-frame-vlakglas.webp', bijschrift: 'Dubbelzijdige A-bok voor grote glasplaten' },
-      { src: '/assets/img/glasbok-a-frame-transportklaar.webp', bijschrift: 'Enkelzijdige bok met volledig beplankte voet' },
+      { src: '/assets/img/glasbok-a-frame-transportklaar.webp', bijschrift: 'Glasbok op maat' },
       { src: '/assets/img/glasbok-a-frame-dubbelzijdig.webp', bijschrift: 'A-bok met schuine steunen, smalle voetafdruk' },
-      { src: '/assets/img/glasbok-a-frame-detail.webp', bijschrift: 'Bok met rubberen aanslagblokken tegen beschadiging' },
-      { src: '/assets/img/glasbok-a-frame-beladen.webp', bijschrift: 'Meerlaagse bok voor plaatmateriaal' },
+      { src: '/assets/img/glasbok-a-frame-detail.webp', bijschrift: 'Glasbok op maat' },
+      { src: '/assets/img/glasbok-a-frame-beladen.webp', bijschrift: 'Glasbok op maat' },
       { src: '/assets/img/glasbok-a-frame-werkplaats.webp', bijschrift: 'Lage transportbok, vooraanzicht' },
-      { src: '/assets/img/glasbok-liggend-glastransport.webp', bijschrift: 'Reeks bokken, klaar voor levering' },
+      { src: '/assets/img/glasbok-liggend-glastransport.webp', bijschrift: 'Glasbok op maat' },
       { src: '/assets/img/glasbakjes-multiplex-restauratieglas.webp', bijschrift: 'Multiplex glasbakjes voor restauratieglas' }
     ]},
     randen: { titel: 'Palletranden / opzetranden', pagina: '/producten/opzetranden/', fotos: [

@@ -92,4 +92,21 @@
  review.onclick=()=>{const r=update();if(r)status.textContent=[copy[11],r.maat,r.specs[1][1],out.textContent,trip.summary()].join(' · ')};
  update();
  });
+ const boards=[...root.querySelectorAll('form.board')],key='hout-switch-v1';
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('#talen a');
+  if(!link)return;
+  const data=boards.map(form=>[...form.querySelectorAll('.params input,.params select')].map(el=>el.tagName==='SELECT'?el.selectedIndex:el.value));
+  try{sessionStorage.setItem(key,JSON.stringify({data,time:Date.now(),url:link.href}))}catch{}
+ },true);
+ try{
+  const cache=JSON.parse(sessionStorage.getItem(key));sessionStorage.removeItem(key);
+  if(cache&&cache.url===location.href&&Date.now()-cache.time<60000)boards.forEach((form,i)=>{
+   const vals=cache.data[i];if(!Array.isArray(vals)||vals.length>203)return;
+   for(let j=3;j<vals.length;j+=2)form.querySelector('details button').click();
+   if(vals.length>3)form.querySelector('details').open=true;
+   form.querySelectorAll('.params input,.params select').forEach((el,k)=>{if(el.tagName==='SELECT')el.selectedIndex=vals[k];else el.value=vals[k]});
+   form.dispatchEvent(new Event('input'));
+  });
+ }catch{}
 })();
