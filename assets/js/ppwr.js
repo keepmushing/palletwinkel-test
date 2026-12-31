@@ -5,7 +5,7 @@ const P = "’t Palletje";
 const S = {
   q1:null, ref:"", scope:null, q3:[], q4:[], q5:null,
   sub:{retour:null,eigenaar:null,inspectie:null,omlopen:null},
-  q6:[], open:1, listBuilt:false
+  q6:[], q7:null, micro:null, open:1, listBuilt:false
 };
 
 /* ---------------- vragen ---------------- */
@@ -13,7 +13,7 @@ const STEPS = [
   {n:1,key:"q1",type:"single",title:"Wat is uw directe vraag?",
    sub:"Bepaalt de kortste route door dit overzicht.",
    opts:[
-     {v:"A",l:"Wij hebben alleen een leveranciersverklaring nodig.",note:"Kortste route: enkele productgegevens volstaan meestal."},
+     {v:"A",l:"Wij hebben alleen leveranciersinformatie nodig.",note:"Welke gegevens nodig zijn, hangt af van uw rol als fabrikant, producent of gebruiker."},
      {v:"B",l:"Wij bouwen een intern PPWR- of kwaliteitsdossier op."},
      {v:"C",l:"Wij moeten onze verkoop-, export-, verhuur- of retourstromen beoordelen."},
      {v:"D",l:"Wij weten nog niet precies wat wij nodig hebben.",note:"U doorloopt alle beslissingen en krijgt daarna een aanbevolen route."}
@@ -45,6 +45,7 @@ const STEPS = [
      {v:"verhuur",l:"De verpakking wordt verhuurd of ter beschikking gesteld."},
      {v:"retour",l:"De verpakking keert normaal terug."},
      {v:"pool",l:"De verpakking komt in een pool- of retoursysteem."},
+     {v:"eigen",l:"De verpakking gaat tussen eigen of verbonden vestigingen in de EU."},
      {v:"onbekend",l:"Onbekend of afhankelijk van de klant."}
    ]},
   {n:5,key:"q5",type:"single",title:"Wordt herbruikbaarheid geclaimd?",
@@ -64,8 +65,34 @@ const STEPS = [
      {v:"machine",l:"Individueel ontworpen verpakking voor grote machines, apparatuur of goederen."},
      {v:"geen",l:"Geen bijzondere toepassing."},
      {v:"onbekend",l:"Niet bekend."}
+   ]},
+  {n:7,key:"q7",type:"single",title:"Wie bepaalt het ontwerp en onder welke naam?",
+   sub:"Helpt bepalen wie fabrikant is in de zin van de PPWR.",
+   opts:[
+     {v:"merk",l:"Op maat, onder onze eigen naam of ons merk."},
+     {v:"maat",l:"Op maat voor ons product, zonder naam of merk."},
+     {v:"standaard",l:"Een standaardmodel of eigen ontwerp van ’t Palletje."},
+     {v:"onbekend",l:"Nog niet bekend, of verschillend per artikel."}
    ]}
 ];
+
+/* Fabrikantrol: art. 3, lid 1, punt 13 van Verordening (EU) 2025/40. Voor
+   maatwerk zonder merk: FAQ van de Commissie, augustus 2026 (niet bindend).
+   De uitkomst is een aanwijzing en wordt altijd "te bevestigen" getoond. */
+const MICRO = ["Ja","Nee","Nog te bepalen"];
+const LEVINFO = "Leveranciersinformatie vervangt de EU-conformiteitsverklaring niet.";
+function rolTekst(){
+  if(S.q7==="merk"){
+    if(S.micro==="Ja") return "Vermoedelijke fabrikant: ’t Palletje, omdat u als Belgische micro-onderneming onder eigen naam of merk laat maken door een Belgische leverancier. Te bevestigen per artikel.";
+    if(S.micro==="Nee") return "Vermoedelijke fabrikant: uw onderneming, omdat u de verpakking onder eigen naam of merk laat maken. Te bevestigen per artikel.";
+    return "Fabrikant nog te bepalen: dat hangt ervan af of uw onderneming een Belgische micro-onderneming is.";
+  }
+  if(S.q7==="maat") return "Vermoedelijke fabrikant: uw onderneming. Bij maatwerk zonder naam of merk wijst de Commissie-FAQ de besteller aan. Die uitleg is niet bindend, dus te bevestigen per artikel.";
+  if(S.q7==="standaard") return "Vermoedelijke fabrikant: ’t Palletje, als maker van een eigen ontwerp. Te bevestigen per artikel.";
+  if(S.q7==="onbekend") return "Fabrikant nog te bepalen: leg per artikel vast wie het ontwerp bepaalt en welke naam of welk merk op de verpakking staat.";
+  return "";
+}
+const klantFabrikant = () => S.q7==="maat" || (S.q7==="merk" && S.micro==="Nee");
 
 const SUBQ = [
   {k:"retour",q:"Wie organiseert de retour?",o:["Onze onderneming","Onze klant","Derde partij","Nog te bepalen"]},
@@ -101,7 +128,7 @@ const ic = (id,size,cls) =>
 const has = (a,v) => a.indexOf(v) !== -1;
 const label = (n,v) => { const st = STEPS.find(s=>s.n===n); const o = st.opts.find(o=>o.v===v); return o?o.l:v; };
 
-function activeSteps(){ return S.q1==="A" ? [1,2,3,6] : [1,2,3,4,5,6]; }
+function activeSteps(){ return S.q1==="A" ? [1,2,3,6,7] : [1,2,3,4,5,6,7]; }
 function answered(n){
   if(n===1) return !!S.q1;
   if(n===2) return !!S.scope;
@@ -109,6 +136,7 @@ function answered(n){
   if(n===4) return S.q4.length>0;
   if(n===5) return !!S.q5;
   if(n===6) return S.q6.length>0;
+  if(n===7) return S.q7==="merk" ? !!S.micro : !!S.q7;
 }
 function progress(){
   const a = activeSteps(); const miss = a.filter(n=>!answered(n));
@@ -144,14 +172,14 @@ function route(){
   if(S.q1==="D"){
     if(f.stroomMulti || f.export || f.eigendomStroom || f.hergebruikSysteem) return 3;
     if(["meerdere","familie","onbekend"].indexOf(S.scope)!==-1 || f.hergebruikTechnisch ||
-       f.hergebruikOnbeslist || f.machine || f.adr) return 2;
+       f.hergebruikOnbeslist || f.machine || f.adr || klantFabrikant()) return 2;
     return 1;
   }
   return null;
 }
 
 const ROUTES = {
-  1:{tag:"Route 1", name:P+" basisverklaring",
+  1:{tag:"Route 1", name:P+" leveranciersinformatie",
      fit:"Geschikt wanneer alleen algemene leveranciersinformatie nodig is, artikel en beoogd gebruik voldoende duidelijk zijn en geen uitgebreide handelsstroomanalyse wordt gevraagd.",
      actie:"Bezorg de minimale productgegevens aan uw vaste contactpersoon bij ’t Palletje.",
      owner:"Aankoop of de vaste contactpersoon die met ’t Palletje communiceert."},
@@ -160,8 +188,8 @@ const ROUTES = {
      actie:"Bevestig de dossierscope en de gevraagde bewijsstukken, en duid intern één dossierverantwoordelijke aan.",
      owner:"Kwaliteit/compliance, als dossierverantwoordelijke, in afstemming met aankoop."},
   3:{tag:"Route 3", name:P+" handelsstroomroute",
-     fit:"Geschikt wanneer producten nationaal en internationaal worden verkocht, modulaire eenheden worden verhuurd, verpakkingen terugkeren, verschillende eigendoms- en afvalstromen bestaan of Valipac- en EPR-verantwoordelijkheden moeten worden onderzocht.",
-     actie:"Leg per handelsstroom vast wie eigenaar blijft, waar de verpakking afval wordt en wie registreert en rapporteert.",
+     fit:"Geschikt wanneer producten nationaal en internationaal worden verkocht, modulaire eenheden worden verhuurd, verpakkingen terugkeren, verschillende eigendoms- en afvalstromen bestaan of moet worden onderzocht wie per land producent is voor de EPR.",
+     actie:"Leg per handelsstroom vast wie fabrikant en wie producent is, wie eigenaar blijft en waar de verpakking afval wordt.",
      owner:"Directie of contractverantwoordelijke, samen met logistiek en verkoop."}
 };
 
@@ -172,12 +200,12 @@ function build(){
 
   if(r===1){
     beslis.push("Bevestig het beoogde gebruik en de eindbestemming van het artikel.");
-    beslis.push("Bepaal wie intern de verklaring bewaart en bij audits doorgeeft.");
+    beslis.push("Bepaal wie intern de leveranciersinformatie bewaart en bij audits doorgeeft.");
     gegevens.push("Artikelnummer of productomschrijving.");
     gegevens.push("Land van gebruik of eindbestemming.");
-    gegevens.push("Bevestiging dat geen rechtstreeks voedselcontact wordt beoogd.");
+    if(!f.voedsel) gegevens.push("Bevestiging dat geen rechtstreeks voedselcontact wordt beoogd.");
     gegevens.push("De concrete vraag van uw klant, auditor of kwaliteitssysteem.");
-    docs.push("Beknopte PPWR-leveranciersverklaring.");
+    docs.push("Beschikbare leveranciersinformatie over het geleverde artikel. " + LEVINFO);
     docs.push("Beschikbare productscope.");
     docs.push("Relevante algemene informatie over materialen, traceerbaarheid en documentatiestatus.");
     docs.push("Verwijzing naar aanvullende productspecifieke informatie wanneer nodig.");
@@ -194,7 +222,7 @@ function build(){
     gegevens.push("Landen of handelsstromen waarop het dossier betrekking heeft.");
     docs.push("Productspecificaties.");
     docs.push("Materialen- en componenteninformatie.");
-    docs.push("Relevante leveranciersverklaringen.");
+    docs.push("Beschikbare leveranciersinformatie. " + LEVINFO);
     docs.push("Informatie over bevestigingsmiddelen en palletklossen.");
     docs.push("Productidentificatie en traceerbaarheid.");
     docs.push("Status van de productgebonden beoordeling.");
@@ -206,7 +234,7 @@ function build(){
     beslis.push("In welke landen de verpakking wordt aangeboden of gebruikt.");
     beslis.push("Waar de verpakking naar verwachting afval wordt.");
     beslis.push("Of een retour- of poolsysteem bestaat.");
-    beslis.push("Wie intern verantwoordelijk is voor registratie en rapportage.");
+    beslis.push("Wie per land producent is voor de EPR, en wie dat intern opvolgt.");
     beslis.push("Of herbruikbaarheid formeel wordt geclaimd.");
     gegevens.push("Artikelnummers of productfamilie binnen de betrokken stromen.");
     gegevens.push("Handelsstromen: landen, bestemmingen en eigendomsvorm.");
@@ -217,6 +245,34 @@ function build(){
     docs.push("Beschikbare technische documentatie.");
     docs.push("Informatie die nodig is om de handelsstroom te beoordelen.");
     docs.push("Leveranciersbewijs binnen de toepasselijke productscope.");
+  }
+
+  /* fabrikantrol */
+  if(r && S.q7){
+    open.push(rolTekst());
+    if(klantFabrikant())
+      beslis.push("Bevestig de fabrikantrol. Bent u fabrikant, dan beoordeelt u de conformiteit, houdt u technische documentatie bij en stelt u de EU-conformiteitsverklaring op.");
+    else
+      beslis.push("Stem met ’t Palletje af wie fabrikant is en wie de EU-conformiteitsverklaring opstelt.");
+    if(S.q1==="A" && klantFabrikant())
+      open.push("Bent u fabrikant, dan sluit route 2 beter aan dan alleen leveranciersinformatie.");
+  }
+
+  /* producent (EPR), België */
+  if(r===3 && !(S.q3.length===1 && f.export))
+    open.push("Producent in België: voor harde transportverpakkingen zoals pallets verwijst EPRiBEL naar de eventuele Belgische fabrikant. Koopt u ze in het buitenland, dan kunt u zelf producent blijven. Bij een pool is dat in de regel de pooleigenaar.");
+
+  /* hergebruik vanaf 2030: art. 29, leden 1 tot en met 4 en 13 */
+  if(r && S.q3.length && !(S.q3.length===1 && f.export)){
+    if(f.adr)
+      open.push("Hergebruik vanaf 2030: verpakking voor het vervoer van gevaarlijke goederen onder Richtlijn 2008/68/EG is uitgezonderd van de doelstellingen voor transportverpakking.");
+    else{
+      const alles = has(S.q3,"be") || has(S.q4,"eigen");
+      open.push("Hergebruik vanaf 1 januari 2030: " + (alles
+        ? "bij levering aan een andere onderneming in dezelfde lidstaat, en tussen eigen of verbonden vestigingen in de EU, moeten pallets en andere genoemde transportverpakkingen herbruikbaar zijn binnen een systeem voor hergebruik. Pallethoezen en riemen zijn van die regel vrijgesteld."
+        : "minstens 40% van de pallets en andere genoemde transportverpakkingen voor vervoer binnen de EU moet herbruikbaar zijn binnen een systeem voor hergebruik. Binnen dezelfde lidstaat en tussen eigen vestigingen gelden strengere regels.")
+        + " Dit geldt voor wie de verpakking gebruikt. Ga na of een uitzondering past.");
+    }
   }
 
   /* dynamische toevoegingen */
@@ -242,11 +298,11 @@ function build(){
     f.subOpen.forEach(s=>beslis.push("Interne beslissing vereist: " + s.q.replace("?","") + " — nog te bepalen."));
     SUBQ.forEach(s=>{ if(S.sub[s.k] && S.sub[s.k]!=="Nog te bepalen") open.push(s.q + " " + S.sub[s.k] + "."); });
   }
-  if(f.adr) open.push("Gevaarlijke goederen: aanvullende beoordeling nodig naast de PPWR-documentatie.");
-  if(f.machine) open.push("Mogelijke bijzondere beoordeling. Het feit dat een verpakking op maat is gemaakt, volstaat op zichzelf niet om een uitzondering toe te passen.");
+  if(f.adr) open.push("Gevaarlijke goederen: de vervoersregels vragen een aparte beoordeling. De andere PPWR-eisen kunnen blijven gelden.");
+  if(f.machine) open.push("Mogelijke uitzondering op de hergebruikdoelstellingen. Maatwerk alleen volstaat niet: de technische documentatie moet aantonen dat de verpakking op maat is ontworpen voor een specifiek product.");
   if(has(S.q6,"onbekend")) open.push("Bijzondere toepassing nog niet bekend: bevestig intern of voedselcontact, gevaarlijke goederen of maatwerk voor grote apparatuur van toepassing is.");
   if(S.q1==="A" && (f.stroomMulti || f.eigendomStroom || f.hergebruikSysteem))
-    open.push("Uw antwoorden wijzen op meerdere stromen of eigendomsvormen. Route 3 kan een betere aansluiting geven dan de basisverklaring.");
+    open.push("Uw antwoorden wijzen op meerdere stromen of eigendomsvormen. Route 3 kan beter aansluiten dan alleen leveranciersinformatie.");
 
   return {r,f,beslis,gegevens,docs,open};
 }
@@ -282,6 +338,7 @@ function summary(n){
   if(n===4) return S.q4.map(v=>shorten(label(4,v))).join(" · ");
   if(n===5) return shorten(label(5,S.q5));
   if(n===6) return S.q6.map(v=>shorten(label(6,v))).join(" · ");
+  if(n===7) return shorten(label(7,S.q7));
   return "";
 }
 function shorten(s){ s = s.replace(/\.$/,""); return s.length>58 ? s.slice(0,56)+"…" : s; }
@@ -324,7 +381,14 @@ function body(st){
   if(st.n===6 && has(S.q6,"voedsel"))
     h += note("Stop","Vraag eerst een productspecifieke schriftelijke bevestiging. De standaarddocumentatie van ’t Palletje gaat uit van industriële logistieke toepassingen en niet van rechtstreeks voedselcontact.");
   if(st.n===6 && has(S.q6,"machine"))
-    h += note("Mogelijke bijzondere beoordeling","Het feit dat een verpakking op maat is gemaakt, volstaat op zichzelf niet om een uitzondering toe te passen.");
+    h += note("Mogelijke uitzondering","Maatwerk alleen volstaat niet. De technische documentatie moet aantonen dat de verpakking op maat is ontworpen voor een specifiek product.");
+  if(st.n===7 && S.q7==="merk"){
+    h += `<div class="subblock"><div class="subq"><h4>Is uw onderneming een micro-onderneming in België?</h4>
+      <p class="qhelp">Minder dan 10 werknemers en een jaaromzet of balanstotaal van hoogstens 2 miljoen euro. Tel verbonden ondernemingen mee.</p><div class="chips">`;
+    MICRO.forEach(v=>{ h += `<button class="chip" data-micro="${esc(v)}" aria-pressed="${S.micro===v}">${esc(v)}</button>`; });
+    h += `</div></div></div>`;
+  }
+  if(st.n===7 && S.q7) h += note("Fabrikantrol",rolTekst());
 
   /* Bij een enkelvoudige vraag springt de route vanzelf door zodra je kiest.
      Bij een meerkeuzevraag kan dat niet — je mag er meerdere aanvinken — en
@@ -374,7 +438,7 @@ function renderPanel(){
   h += blk("i-pal","Documentatie die ’t Palletje kan ondersteunen","c-pal","Door ’t Palletje te documenteren",d.docs,"pal");
 
   if(r===2) h += `<p class="quality">Leveranciersbewijs wordt uitsluitend gekoppeld aan de component en het palletartikel waarop het werkelijk van toepassing is.</p>`;
-  if(r===3) h += `<p class="quality">’t Palletje levert productinformatie. De klant beslist en documenteert zijn eigen gebruik, export, verhuur, retourstromen en wettelijke marktrol.</p>`;
+  if(r===3) h += `<p class="quality">’t Palletje levert productinformatie. De klant documenteert zijn eigen gebruik, export, verhuur en retourstromen. Wie fabrikant en wie producent is, wordt per verpakking bepaald.</p>`;
   if(r===1) h += `<p class="quality">Niet meer documentatie dan nodig. Niet minder bewijs dan vereist.</p>`;
 
   h += `<div class="blk"><div class="blk-head">${ic("i-klant",16)}<h3>Aanbevolen interne eigenaar van de volgende actie</h3></div>
@@ -439,6 +503,7 @@ function renderPrint(){
   if(S.q1!=="A") push("S5 · Herbruikbaarheid", S.q5?label(5,S.q5):"");
   if(S.q5==="systeem") SUBQ.forEach(s=>push("· "+s.q, S.sub[s.k]||"Nog te bepalen"));
   push("S6 · Bijzondere toepassing", S.q6.map(v=>label(6,v)).join(" "));
+  push("S7 · Ontwerp en naam", S.q7?label(7,S.q7)+(S.q7==="merk"?" Micro-onderneming in België: "+(S.micro||"nog te bepalen")+".":""):"");
 
   const done = new Set();
   document.querySelectorAll("#checklist .cl-item input:checked").forEach(i=>{
@@ -448,7 +513,7 @@ function renderPrint(){
     ? `<ul>${a.map(x=>`<li class="chk${done.has(x)?" on":""}">${esc(x)}</li>`).join("")}</ul>`
     : `<ul><li>Geen punten aangeduid.</li></ul>`;
   const claim = r===2 ? "Leveranciersbewijs wordt uitsluitend gekoppeld aan de component en het palletartikel waarop het werkelijk van toepassing is."
-    : r===3 ? "’t Palletje levert productinformatie. De klant beslist en documenteert zijn eigen gebruik, export, verhuur, retourstromen en wettelijke marktrol."
+    : r===3 ? "’t Palletje levert productinformatie. De klant documenteert zijn eigen gebruik, export, verhuur en retourstromen. Wie fabrikant en wie producent is, wordt per verpakking bepaald."
     : "Niet meer documentatie dan nodig. Niet minder bewijs dan vereist.";
 
   document.getElementById("printsheet").innerHTML = `
@@ -486,9 +551,9 @@ function renderPrint(){
       <h2 class="pal">’t Palletje kan ondersteunen</h2>${ul(d.docs)}</div>
   </div>
   <div class="p-tl">
-    <div><h3>12 augustus 2026 — nu</h3><ul><li>Algemeen PPWR-kader toepasselijk</li><li>Rollen en handelsstromen identificeren</li><li>Belgische EPR- en registratiepositie controleren</li><li>Productinformatie en traceerbaarheid organiseren</li><li>Regels voor voedselcontact respecteren</li></ul></div>
-    <div><h3>2028–2029 — volgende fase</h3><ul><li>Bepaalde geharmoniseerde etiketterings- en informatievereisten</li><li>Verdere uitvoeringsregels volgen</li><li>Dossiers en communicatie actualiseren</li></ul></div>
-    <div><h3>Vanaf 2030 — verdere eisen</h3><ul><li>Vereisten rond recycleerbaarheid</li><li>Verpakkingsminimalisatie</li><li>Hergebruikdoelstellingen waar van toepassing</li><li>Verdere product- en systeemonderbouwing</li></ul></div>
+    <div><h3>12 augustus 2026 — nu</h3><ul><li>Fabrikant en EPR-producent per verpakking bepalen</li><li>Conformiteit, technische documentatie en EU-conformiteitsverklaring door de fabrikant</li><li>Identificatie en gegevens van de fabrikant</li><li>Zware metalen samen hoogstens 100 mg/kg; PFAS-grenzen bij voedselcontact</li></ul></div>
+    <div><h3>Ten vroegste 2029 — etikettering</h3><ul><li>Datum hangt af van de uitvoeringshandeling</li><li>Materiaaletiket niet voor gewone transportverpakking</li><li>Apart etiket voor herbruikbare verpakking</li></ul></div>
+    <div><h3>Vanaf 2030 — verdere eisen</h3><ul><li>Hergebruik: minstens 40%, strenger binnen dezelfde lidstaat en tussen eigen vestigingen, met uitzonderingen</li><li>Gewicht en volume beperken</li><li>Recycleerbaarheid: 2030 of later, volgens de gedelegeerde handeling</li></ul></div>
   </div>
   <div class="p-foot">
     <span class="p-disc">Deze beslisroute is algemene ondersteuning en geen juridisch advies of automatische conformiteitsbeoordeling. De uiteindelijke beoordeling hangt af van het concrete product, gebruik, handelsstroom, de toepasselijke marktrol en de geldende regelgeving. Niet alle PPWR-verplichtingen gelden vanaf dezelfde datum.</span>
@@ -513,6 +578,7 @@ function asText(){
   if(S.q5) L.push("- S5 " + label(5,S.q5));
   if(S.q5==="systeem") SUBQ.forEach(s=>L.push("  · " + s.q + " " + (S.sub[s.k]||"Nog te bepalen")));
   if(S.q6.length) L.push("- S6 " + S.q6.map(v=>label(6,v)).join(" "));
+  if(S.q7) L.push("- S7 " + label(7,S.q7) + (S.q7==="merk" ? " Micro-onderneming in België: " + (S.micro||"nog te bepalen") + "." : ""));
   const sec=(t,a)=>{ L.push(""); L.push(t); a.forEach(x=>L.push("[ ] " + x)); };
   sec("DOOR UW ONDERNEMING TE BESLISSEN", d.beslis);
   sec("AAN ’T PALLETJE TE BEZORGEN", d.gegevens);
@@ -546,8 +612,10 @@ document.addEventListener("click", e=>{
       S[st.key] = v;
       if(n===1 && v==="A"){ S.q4=[]; S.q5=null; }
       if(n===5 && v!=="systeem") S.sub = {retour:null,eigenaar:null,inspectie:null,omlopen:null};
+      if(n===7 && v!=="merk") S.micro = null;
       const nx = nextStep(n);
-      S.open = (n===5 && v==="systeem") ? 5 : (nx || 0);
+      /* S7 blijft open: daar staat de toelichting over de fabrikantrol en de knop naar de actielijst. */
+      S.open = (n===5 && v==="systeem") ? 5 : (n===7 ? 7 : (nx || 0));
     }else{
       const arr = S[st.key];
       const excl = (n===3 ? ["be","onbekend"] : n===6 ? ["geen","onbekend"] : []);
@@ -566,6 +634,9 @@ document.addEventListener("click", e=>{
   const sub = e.target.closest("[data-sub]");
   if(sub){ S.sub[sub.dataset.sub] = (S.sub[sub.dataset.sub]===sub.dataset.val ? null : sub.dataset.val); render(); return; }
 
+  const mic = e.target.closest("[data-micro]");
+  if(mic){ S.micro = (S.micro===mic.dataset.micro ? null : mic.dataset.micro); render(); return; }
+
   if(e.target.closest("[data-makelist]")){
     const miss = progress().missing;
     if(miss.length){ jumpTo(miss[0]); return; }
@@ -582,7 +653,7 @@ document.addEventListener("click", e=>{
     return;
   }
   if(e.target.closest("[data-reset]")){
-    S.q1=null;S.ref="";S.scope=null;S.q3=[];S.q4=[];S.q5=null;S.q6=[];S.listBuilt=false;
+    S.q1=null;S.ref="";S.scope=null;S.q3=[];S.q4=[];S.q5=null;S.q6=[];S.q7=null;S.micro=null;S.listBuilt=false;
     S.sub={retour:null,eigenaar:null,inspectie:null,omlopen:null};S.open=1;
     render(); window.scrollTo({top:0,behavior:"smooth"});
   }

@@ -147,8 +147,53 @@ function notFound(res, headOnly) {
   }
 }
 
+// Alleen lokale acceptatieproef. Geen mail, externe opslag of echte klantgegevens.
+async function proef(req,res){
+  const done=(code,value)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(value))};
+  if(!process.env.PALLETJE_PROEFMAP || !['127.0.0.1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
+    || req.headers.host!=='127.0.0.1:'+PORT || req.headers.origin!=='http://127.0.0.1:'+PORT) return done(403,{});
+  const dir=path.resolve(process.env.PALLETJE_PROEFMAP);
+  if(!path.isAbsolute(process.env.PALLETJE_PROEFMAP)||dir.toLowerCase().startsWith(ROOT.toLowerCase()))return done(403,{});
+  const max=5242880;
+  if(!Number(req.headers['content-length']) || +req.headers['content-length']>max+65536)return done(413,{});
+  try {
+    let chunks=[],size=0;
+    for await(const chunk of req){size+=chunk.length;if(size>max+65536)return done(413,{});chunks.push(chunk)}
+    const form=await new Response(Buffer.concat(chunks),{headers:{'content-type':req.headers['content-type']}}).formData();
+    const fields={},files=[];
+    for(const [key,value] of form){
+      if(typeof value==='string'){
+        if(!/^[a-z_]{1,40}$/i.test(key)||Object.hasOwn(fields,key)||value.length>5000)return done(400,{});
+        fields[key]=value.trim();
+      }else if(value.size){
+        if(key!=='bestand'||files.length>=2)return done(400,{});
+        const data=Buffer.from(await value.arrayBuffer());
+        const ext=path.extname(value.name).toLowerCase();
+        const sig={'.pdf':'255044462d','.png':'89504e470d0a1a0a','.jpg':'ffd8ff','.jpeg':'ffd8ff'}[ext];
+        if(!sig||!data.toString('hex',0,sig.length/2).startsWith(sig))return done(415,{});
+        files.push({ext,data});
+      }
+    }
+    if(!fields.naam||!/^\S+@\S+\.\S+$/.test(fields.email)||!(fields.bericht||fields.omschrijving))return done(400,{});
+    if(files.reduce((a,f)=>a+f.data.length,0)>max)return done(413,{});
+    const tmp=await fs.promises.mkdtemp(path.join(dir,'.proef-'));
+    await fs.promises.writeFile(path.join(tmp,'velden.json'),JSON.stringify(fields));
+    for(let i=0;i<files.length;i++)await fs.promises.writeFile(path.join(tmp,'bijlage-'+(i+1)+files[i].ext),files[i].data);
+    await fs.promises.rename(tmp,path.join(dir,require('crypto').randomUUID()));
+    return done(201,{ontvangen:true,aantal:files.length});
+  }catch{return done(400,{})}
+}
+
+
 var server = http.createServer(function (req, res) {
+  res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy','geolocation=(), microphone=(), camera=()');
+  res.setHeader('X-Frame-Options','SAMEORIGIN');
+  res.setHeader('Content-Security-Policy',"frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
+  if(req.socket.encrypted)res.setHeader('Strict-Transport-Security','max-age=31536000');
   var method = req.method;
+  if(method==='POST' && req.url==='/api/proef')return proef(req,res);
 
   if (method !== 'GET' && method !== 'HEAD') {
     /* Het offerteformulier heeft nog geen backend (doc 01, sectie J). Zolang
@@ -180,7 +225,7 @@ var server = http.createServer(function (req, res) {
   }
 });
 
-server.listen(PORT, '0.0.0.0', function () {
+server.listen(PORT, process.env.PALLETJE_PROEFMAP?'127.0.0.1':'0.0.0.0', function () {
   console.log("'t Palletje — statische server draait op poort " + PORT);
   console.log('Map: ' + ROOT);
 });

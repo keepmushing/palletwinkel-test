@@ -1348,3 +1348,16 @@ footer .legal{margin-top:0}
 @media(max-width:1100px){.voet{grid-template-columns:repeat(4,minmax(0,1fr))}.footer-brand{grid-column:1/-1}}
 @media(max-width:720px){.voet{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}.voet-contact{grid-column:1/-1}}
 @media(max-width:560px){.cijferband{flex-direction:column}}
+
+html[dir=rtl] .skip:not(:focus){left:auto;right:-9999px}
+@media(max-width:480px){.nav-acties{gap:4px}.nav-cta{padding-inline:7px;overflow-wrap:anywhere;max-width:29vw}.brand{min-width:0}}
+@media(max-width:360px){.nav-acties .nav-cta{display:none}}
+@media print{#vraag-mikey,#mikey-chat{display:none!important}}
+
+#staffels{margin:18px 0;padding:16px;border:1px solid #c5dbe7;border-radius:12px;background:#f2f7fa;color:#0b3250;font:15px/1.5 Arial,sans-serif}
+#staffels select{display:block;width:100%;margin:5px 0 15px;padding:10px;font:inherit}
+#staffels p{font-size:14px;line-height:1.55;margin:10px 0}
+#varianten button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;text-align:left;background:white;color:#0b3250;border:1px solid #adcada;border-radius:8px;padding:12px;margin:6px 0;cursor:pointer;font:14px/1.5 Arial,sans-serif}
+#varianten button span+span{text-align:right;margin-left:auto}
+#varianten button[aria-pressed=true]{background:#0b4168;color:white}
+#varianten button:hover{outline:2px solid #3985b5}

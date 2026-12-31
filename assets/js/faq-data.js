@@ -22,16 +22,31 @@
 
 window.FAQ_DATA = {
   themas: [
-    { n: 0, naam: 'Prijs &amp; offerte', sub: '6 vragen' },
-    { n: 1, naam: 'Kiezen &amp; afmetingen', sub: '9 vragen' },
+    { n: 0, naam: 'Prijs &amp; offerte', sub: '7 vragen' },
+    { n: 1, naam: 'Kiezen &amp; afmetingen', sub: '12 vragen' },
     { n: 2, naam: 'Bestellen', sub: '6 vragen' },
-    { n: 3, naam: 'Levering &amp; afhalen', sub: '7 vragen' },
+    { n: 3, naam: 'Levering &amp; afhalen', sub: '8 vragen' },
     { n: 4, naam: 'Laden &amp; lossen', sub: '8 vragen' },
     { n: 5, naam: 'Verpakken &amp; beschermen', sub: '6 vragen' },
-    { n: 6, naam: 'Export &amp; regels', sub: '5 vragen' },
-    { n: 7, naam: 'Hergebruik &amp; hout', sub: '6 vragen' }
+    { n: 6, naam: 'Export &amp; regels', sub: '7 vragen' },
+    { n: 7, naam: 'Hergebruik &amp; hout', sub: '8 vragen' }
   ],
   vragen: [
+    { id: 'faq-factuur-advies', topic: 0, populair: true,
+      vraag: 'Hoe meld ik een ontbrekende of afwijkende factuur?',
+      antwoord: 'Mail de orderreferentie en, indien beschikbaar, het factuurnummer naar info@palletje.be. Vermeld welke regel u wilt laten nakijken. Deel geen betaalkaartgegevens.' },
+    { id: 'faq-status-advies', topic: 3, populair: true,
+      vraag: 'Hoe volg ik mijn levering op?',
+      antwoord: 'Vermeld uw ordernummer en leverplaats in uw bericht aan info@palletje.be. Vraag bevestiging van het geplande levermoment.' },
+    { id: 'faq-merk-advies', topic: 6, populair: true,
+      vraag: 'Het ISPM-15-merk is onleesbaar. Wat nu?',
+      antwoord: 'Neem vóór verzending contact op met uw bestelreferentie, een foto van het merk en het bestemmingsland. Breng zelf geen nieuw merk aan.' },
+    { id: 'faq-ppwr-document-advies', topic: 6, populair: true,
+      vraag: 'Hoe vraag ik PPWR-documenten per artikel aan?',
+      antwoord: 'Geef de artikelreferentie, het gebruik en de gevraagde gegevens door, bijvoorbeeld materiaal en gewicht. We bekijken welke documentatie beschikbaar is en wie de verklaring moet opstellen.' },
+    { id: 'faq-opkoop-advies', topic: 7, populair: true,
+      vraag: 'Koopt u gebruikte of beschadigde pallets op?',
+      antwoord: 'Vraag eerst of uw partij in aanmerking komt. Stuur type, aantal, staat, foto en ophaalplaats. Wacht op bevestiging voordat u pallets brengt.' },
     { id: 'faq-wat-bepaalt-de-prijs', topic: 0, populair: false,
       vraag: 'Wat bepaalt de prijs?',
       antwoord: 'Vijf dingen: afmetingen, draagkracht, materiaal, uitvoering en aantal. Bescherming en levering komen daar bovenop. Stuur ons wat u wilt vervoeren, dan rekenen wij het uit.' },

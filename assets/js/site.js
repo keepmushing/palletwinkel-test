@@ -41,7 +41,7 @@
      Meer staat er niet te gebeuren: dit is de enige regel die moet wijzigen.
      Vergeet dan wel de ?v=-stempel te verhogen, anders blijft de oude versie
      van dit bestand in de cache hangen. */
-  const FORM_ENDPOINT = "";
+  const FORM_ENDPOINT = location.hostname==='127.0.0.1' && location.search==='?proef' ? '/api/proef' : '';
 
   /* Sommige diensten willen een sleutel als verborgen veld. Laat leeg als
      die van u dat niet vraagt. */
@@ -546,7 +546,7 @@
       const s = document.createElement('div');
       s.className = 'slide' + (n === 0 ? ' on' : '') + (f.render ? ' render' : '');
       const img = new Image();
-      img.src = metStempel(f.src); img.alt = f.bijschrift; img.loading = 'lazy'; img.decoding = 'async';
+      if(n===0) img.src=metStempel(f.src); else img.dataset.src=metStempel(f.src); img.alt = f.bijschrift; img.loading = 'lazy'; img.decoding = 'async';
       img.onerror = () => { s.classList.add('mist'); img.remove(); };   // geen bestand? dan een blauw vlak
       /* Op een productkaart (.photo, verhouding 1,35) vult een foto (geen render)
          met bijna dezelfde verhouding het vak helemaal, als banner: bij 1,30-1,40
@@ -575,6 +575,7 @@
     function toon(n) {
       const s = vak.querySelectorAll('.slide'), d = vak.querySelectorAll('.dots button');
       i = (n + s.length) % s.length;
+      const nextPhoto=s[i].querySelector('img[data-src]'); if(nextPhoto){nextPhoto.src=nextPhoto.dataset.src; delete nextPhoto.dataset.src;}
       s.forEach((el, k) => el.classList.toggle('on', k === i));
       d.forEach((el, k) => el.classList.toggle('on', k === i));
       const t = $('.foto-teller', vak);
@@ -689,7 +690,7 @@
       const stage = $('#lbStage', lb);
       stage.innerHTML = '';
       const img = new Image();
-      img.src = metStempel(f.src); img.alt = f.bijschrift;
+      if(n===0) img.src=metStempel(f.src); else img.dataset.src=metStempel(f.src); img.alt = f.bijschrift;
       img.onerror = () => {
         img.remove();
         const leegvak = document.createElement('div');
@@ -805,6 +806,11 @@
        Staat die er wel, dan gaat de bijlage gewoon mee en is de tekst onjuist. */
     if (FORM_ENDPOINT) $$('[data-mailto-waarschuwing]', formulier).forEach(el => el.remove());
 
+    if(FORM_ENDPOINT){
+      formulier.querySelector('[type=submit]').textContent='Test met fictieve gegevens';
+      const note=document.createElement('p'); note.textContent='Lokale test. Alleen fictieve gegevens. Geen verzending naar het bedrijf.'; formulier.prepend(note);
+      if(bestand) bestand.nextElementSibling.textContent='Maximaal twee bestanden, PDF, JPEG of PNG, samen maximaal 5 MB.';
+    }
     const melding = document.createElement('p');
     melding.className = 'hint';
     melding.setAttribute('role', 'status');
@@ -842,8 +848,8 @@
       if (FORM_SLEUTEL.waarde) data.append(FORM_SLEUTEL.naam, FORM_SLEUTEL.waarde);
 
       fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-        .then(r => { if (!r.ok) throw new Error('status ' + r.status); return r; })
-        .then(() => { location.href = '/bedankt/'; })
+        .then(r => { if (r.status!==201 || !r.headers.get('content-type')?.includes('application/json')) throw new Error('Geen ontvangst'); return r.json(); })
+        .then(data => { if(!data.ontvangen)throw new Error('Geen ontvangst'); melding.textContent='Testdossier ontvangen met '+data.aantal+' bijlage(n).'; formulier.reset(); })
         .catch(() => {
           if (knop) { knop.disabled = false; knop.textContent = knop.dataset.tekst; }
           melding.textContent = 'Het versturen is niet gelukt. Probeer het opnieuw, ' +
