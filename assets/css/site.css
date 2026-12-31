@@ -1361,3 +1361,10 @@ html[dir=rtl] .skip:not(:focus){left:auto;right:-9999px}
 #varianten button span+span{text-align:right;margin-left:auto}
 #varianten button[aria-pressed=true]{background:#0b4168;color:white}
 #varianten button:hover{outline:2px solid #3985b5}
+
+#betaalproef{border-top:1px solid #b5cddc;margin-top:12px;padding-top:12px}
+#betaalproef summary{font-weight:bold;cursor:pointer;padding:8px 0}
+#betaalproef fieldset{border:0;min-width:0;margin:0;padding:0}
+#betaalproef label{display:flex;align-items:center;gap:12px;padding:12px;background:white;margin:6px 0;border-radius:8px;font-size:15px;cursor:pointer}
+#betaalproef label:has(:checked){outline:2px solid #075780}
+#betaalproef input{width:18px;height:18px;padding:0;margin:0;accent-color:#075780}
