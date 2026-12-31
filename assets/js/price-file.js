@@ -19,8 +19,8 @@ async function ocr(canvas){
 }
 async function readFile(file){
  if(/\.pdf$/i.test(file.name)){
- const lib=await import(base+'pdf.min.mjs');
- lib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';
+ const lib=await import(base+'pdf.min.js');
+ lib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';
  const pdf=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,maxImageSize:16000000,useSystemFonts:true}).promise;
  try{
  let text='';
