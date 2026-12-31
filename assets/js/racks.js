@@ -20,10 +20,16 @@
  const b=document.createElement('button');b.className='kiezer-kaart';
  const img=['bok-2120.png','bok-2700.png','rek03.webp'][i];
  b.innerHTML='<span class="kiezer-beeld"><img src="/assets/img/'+img+'" alt=""></span><span class="kiezer-naam">0'+(i+1)+' · '+l[i+1]+'</span><span class="kiezer-uitleg">'+size+' mm'+(i===2?'<br>'+l[4]:'')+'</span>';
+ const label=document.createElement('strong');
+ label.style='display:block;padding:0 12px 12px';
+ b.append(label);
+ const rate=()=>label.textContent=rackEstimate((i?size:firstSize()).split(' × ').map(Number),1,lang).text;
+ function firstSize(){return b.querySelector('.kiezer-uitleg').textContent.replace(' mm','')}
+ rate();
  box.querySelector('div').append(b);
  b.onclick=()=>{
  const first=box.querySelector('.kiezer-kaart');
- if(i!==0){first.querySelector('img').src='/assets/img/bok-2120.png';first.querySelector('.kiezer-uitleg').textContent='2120 × 800 × 2200 mm'}
+ if(i!==0){first.querySelector('img').src='/assets/img/bok-2120.png';first.querySelector('.kiezer-uitleg').textContent='2120 × 800 × 2200 mm';first.querySelector('strong').textContent=rackEstimate([2120,800,2200],1,lang).text}
  box.querySelector('form')?.remove();box.querySelectorAll('button').forEach(el=>el.ariaPressed=String(el===b));
  const f=document.createElement('form');box.append(f);f.className='rackform';
  f.innerHTML='<h2>'+l[i+1]+'</h2><select aria-label="mm">'+(i?[size]:[size,'1000 × 800 × 2200','2500 × 800 × 2200']).map(x=>'<option>'+x+' mm</option>').join('')+'</select><label>'+l[5]+' <input type="number" min="1" max="9999" required value="1"></label><p>'+l[7]+'</p><button>'+l[6]+'</button> <a href="/offerte-aanvraag/?lang='+lang+'">'+l[9]+' →</a><p role="status"></p>';
@@ -39,7 +45,17 @@
    };
    sel.onchange();
  }
- const trip=tripWidget(f.querySelector('p'));
+ const out=f.querySelector('p'),qty=f.querySelector('input');
+ const trip=tripWidget(out);
+ out.style.fontWeight='700';out.setAttribute('aria-live','polite');
+ function updatePrice(){
+  const price=rackEstimate(sel.value.match(/[0-9]+/g).map(Number),+qty.value,lang);
+  out.textContent=price?.text||'';
+  trip.set(price?.total??null);
+  f.lastChild.textContent='';
+  rate();
+ }
+ sel.addEventListener('change',updatePrice);qty.addEventListener('input',updatePrice);updatePrice();
  f.onsubmit=e=>{e.preventDefault();const maat=f.querySelector('select').value;Offerte.voegToe({type:'GLAS',naam:({nl:'Glasbok',en:'Glass rack',fr:'Chevalet',es:'Caballete',zh:'玻璃架',ar:'حامل الزجاج',de:'Glasgestell',nb:'Glassbukk',fi:'Lasipukki'}[lang]||'Glasbok')+' 0'+(i+1)+' · '+l[i+1],maat,aantal:+f.querySelector('input').value,opmerkingen:trip.choice()});f.lastChild.textContent=l[10]+' · '+maat};
  f.scrollIntoView({block:'nearest'});
  };
