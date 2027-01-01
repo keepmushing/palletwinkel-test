@@ -19,7 +19,7 @@
  root.closest('section').hidden=true;root.closest('section').before(box);
  ['2120 × 800 × 2200','2700 × 500 × 1300','2400 × 600 × 1341'].forEach((size,i)=>{
  const b=document.createElement('button');b.className='kiezer-kaart';
- const img=['raambok-2120.webp','raambok-2700.webp','rek03.webp'][i];
+ const img=['frame-2120.webp','frame-2700.webp','frame-2400.webp'][i];
  b.innerHTML='<span class="kiezer-beeld"><img src="/assets/img/'+img+'" alt=""></span><span class="kiezer-naam">0'+(i+1)+' · '+l[i+1]+'</span><span class="kiezer-uitleg">'+size+' mm'+(i===2?'<br>'+l[4]:'')+'</span>';
  const label=document.createElement('strong');
  label.style='display:block;padding:0 12px 12px';
@@ -30,7 +30,7 @@
  box.querySelector('div').append(b);
  b.onclick=()=>{
  const first=box.querySelector('.kiezer-kaart');
- if(i!==0){first.querySelector('img').src='/assets/img/raambok-2120.webp';first.querySelector('.kiezer-uitleg').textContent='2120 × 800 × 2200 mm';first.querySelector('strong').textContent=rackEstimate([2120,800,2200],1,lang).text}
+ if(i!==0){first.querySelector('img').src='/assets/img/frame-2120.webp';first.querySelector('.kiezer-uitleg').textContent='2120 × 800 × 2200 mm';first.querySelector('strong').textContent=rackEstimate([2120,800,2200],1,lang).text}
  box.querySelector('form')?.remove();box.querySelectorAll('button').forEach(el=>el.ariaPressed=String(el===b));
  const f=document.createElement('form');box.append(f);f.className='rackform';
  f.innerHTML='<h2>'+l[i+1]+'</h2><select aria-label="mm">'+(i?[size]:[size,'1000 × 800 × 2200','2500 × 800 × 2200']).map(x=>'<option>'+x+' mm</option>').join('')+'</select><label>'+l[5]+' <input type="number" min="1" max="9999" required value="1"></label><p>'+l[7]+'</p><button>'+l[6]+'</button> <a href="/offerte-aanvraag/?lang='+lang+'">'+l[9]+' →</a><p role="status"></p>';
@@ -40,7 +40,7 @@
    if(['1000','2500'].includes(initial))sel.selectedIndex=initial==='1000'?1:2;
    sel.onchange=()=>{
      const mm=sel.value.split(' ')[0];
-     b.querySelector('img').src=String(mm)==='2120'?'/assets/img/raambok-2120.webp':'/assets/img/bok-'+mm+'.png';
+     b.querySelector('img').src='/assets/img/frame-'+mm+'.webp';
      b.querySelector('.kiezer-uitleg').textContent=sel.value;
      f.lastChild.textContent='';
    };

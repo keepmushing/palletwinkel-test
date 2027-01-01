@@ -480,7 +480,7 @@ function chat(data,lang,labels,names,initial,shop,basket) {
   const card=make('section',log),a=labels[lang],labelsByType=names(lang,labels,data);
   if(['GLAS','A2','A3'].includes(h.type)){
     const idx=['GLAS','A2','A3'].indexOf(h.type);
-    const img=make('img',card);img.style='width:100%;height:160px;object-fit:contain';img.src='/assets/img/'+[String(h.size[0])==='2120'?'raambok-2120.webp':'bok-'+h.size[0]+'.png','raambok-2700.webp','rek03.webp'][idx];
+    const img=make('img',card);img.style='width:100%;height:160px;object-fit:contain';img.src='/assets/img/'+['frame-'+h.size[0]+'.webp','frame-2700.webp','frame-2400.webp'][idx];
     make('strong',card,labelsByType[h.type]+' · '+h.size.join(' × ')+' mm');
     const price=rackEstimate(h.size,Number(h.count||1),lang);
     if(price)make('p',card,price.text).style='font-weight:700;background:#e6f4f1;color:#123630;padding:10px';
